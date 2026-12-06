@@ -1,82 +1,69 @@
 ---
 import Social from "../ui/Social.astro";
-import { Icon } from "astro-icon/components";
 import { getProfile } from "../../lib/profile";
 
 const profile = await getProfile();
+const profileName = profile.profile_name || "Bernardo Nogueira";
 const github = profile.github_url || "https://github.com/bernardonogueira8";
 const alias = profile.alias || "bernardonogueira8";
 const instagram = profile.instagram_url || "https://www.instagram.com/bernardo.nogueira8";
 const email = profile.email || "bernardonogueira8@hotmail.com";
 const youtube = profile.youtube_url || "https://www.youtube.com/channel/UC_Zyyr27x67UaGcHS55rutQ";
 const linkedin = profile.linkedin_url || "https://www.linkedin.com/in/bernardonogueira8";
-const emailIconName = "envelope";
-const youtubeIconName = "youtube";
-const linkedinIconName = "linkedin";
-const instagramIconName = "instagram";
-const githubIconName = "github";
+const year = new Date().getFullYear();
 ---
 
 <footer
-  class="relative bottom-0 w-full px-4 py-8 font-medium text-blacktext dark:bg-transparent dark:border-b-2 dark:border-zinc-800 dark:text-zinc-300 max-lg:mt-3"
+  class="w-full border-t border-ink/12 dark:border-ivory/12 bg-paper dark:bg-obsidian text-ink-muted dark:text-ivory-muted"
   role="contentinfo"
-  aria-label="Site footer"
+  aria-label="Rodapé do site"
 >
-  <nav
-    class="mx-auto flex max-w-7xl flex-row items-center justify-between gap-4 text-xl max-xl:px-6 max-sm:flex-col"
-    aria-label="Footer navigation"
-  >
-    <div
-      class="relative h-6 cursor-pointer before:absolute before:left-1/2 before:top-1/2 before:h-full before:w-[40%] before:-translate-x-1/2 before:-translate-y-1/2 before:rounded-full before:bg-[#ea580c] before:blur-3xl before:opacity-80 before:-z-1 hover:text-mint-500 transition-all [text-shadow:0_1px_2px_#000]"
-    >
-      <a href="/" aria-label="Return to homepage">
-        <!-- This icon represents the logo -->
-        <Icon name="logo" aria-hidden="true" />
-      </a>
-    </div>
-    <div class="text-center flex flex-col sm:flex-row items-center justify-center gap-2 text-base font-normal italic max-sm:text-sm">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+    <!-- Brand & Attribution -->
+    <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
       <a
-        href={github}
-        class="flex items-center justify-center gap-3"
-        aria-label="Sobre o desenvolvimento do site"
-        ><Icon name="code" aria-hidden="true" /> Adaptado de EFEELE/NeonMint
-        <strong>{alias}</strong></a
+        href="/"
+        aria-label={`Voltar ao início — ${profileName}`}
+        class="inline-flex items-center min-h-11 font-serif text-lg font-medium text-ink dark:text-ivory hover:text-brass-ink dark:hover:text-brass transition-colors"
       >
-      <span class="hidden sm:inline text-neutral-400">•</span>
-      <a href="/admin" class="text-xs text-neutral-400 hover:text-mint-400 transition-colors not-italic font-medium">
-        Studio Admin
+        BN · {profileName}
+      </a>
+      <span class="hidden sm:inline text-ink/20 dark:text-ivory/20" aria-hidden="true">·</span>
+      <p class="font-sans text-xs text-ink-muted dark:text-ivory-muted">
+        Salvador, BA · <span class="font-mono tabular-nums">{year}</span>
+      </p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-xs sm:text-sm font-sans">
+      <a href="/#projects" class="inline-flex items-center min-h-11 hover:text-brass-ink dark:hover:text-brass transition-colors">
+        Projetos
+      </a>
+      <a href="/certificados" class="inline-flex items-center min-h-11 hover:text-brass-ink dark:hover:text-brass transition-colors">
+        Certificados
+      </a>
+      <a href="/blog/" class="inline-flex items-center min-h-11 hover:text-brass-ink dark:hover:text-brass transition-colors">
+        Blog
+      </a>
+      <a href="/about-me" class="inline-flex items-center min-h-11 hover:text-brass-ink dark:hover:text-brass transition-colors">
+        Sobre
+      </a>
+      <a href="/rss.xml" class="inline-flex items-center min-h-11 hover:text-brass-ink dark:hover:text-brass transition-colors">
+        RSS
       </a>
     </div>
+
+    <!-- Social Links -->
     <div
-      class="flex items-center justify-center gap-5"
+      class="flex items-center justify-center gap-1"
       role="group"
-      aria-label="Social media links"
+      aria-label="Redes e contato"
     >
-      <Social
-        link={`mailto:${email}`}
-        iconName={emailIconName}
-        label={`Send email to ${email}`}
-      />
-      <Social
-        link={instagram}
-        iconName={instagramIconName}
-        label={`Visit ${alias} on Instagram`}
-      />
-      <Social
-        link={youtube}
-        iconName={youtubeIconName}
-        label={`Visit ${alias} on YouTube`}
-      />
-      <Social
-        link={github}
-        iconName={githubIconName}
-        label={`Visit ${alias} on GitHub`}
-      />
-      <Social
-        link={linkedin}
-        iconName={linkedinIconName}
-        label={`Visit ${alias} on LinkedIn`}
-      />
+      <Social link={`mailto:${email}`} iconName="envelope" label={`Enviar e-mail para ${email}`} />
+      <Social link={linkedin} iconName="linkedin" label={`Visitar ${alias} no LinkedIn`} />
+      <Social link={github} iconName="github" label={`Visitar ${alias} no GitHub`} />
+      <Social link={instagram} iconName="instagram" label={`Visitar ${alias} no Instagram`} />
+      <Social link={youtube} iconName="youtube" label={`Visitar ${alias} no YouTube`} />
     </div>
-  </nav>
+  </div>
 </footer>

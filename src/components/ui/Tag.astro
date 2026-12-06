@@ -1,10 +1,18 @@
 ---
-const { tag, forceDark = false } = Astro.props;
+interface Props {
+  tag: string;
+  size?: "sm" | "md";
+}
+
+const { tag, size = "sm" } = Astro.props as Props;
 ---
 
 <a
-  href={`/blog/tags/${tag}`}
-  class={`max-md:text-xs text-sm font-medium ${forceDark ? 'text-neutral-400 bg-zinc-800' : 'text-zinc-500 dark:text-neutral-400 hover:text-blacktext'} transition-all ease-in-out duration-300 px-4 py-1 max-md:px-3 rounded-full ${forceDark ? 'bg-zinc-800' : 'bg-mint-950/5 dark:bg-zinc-800 hover:bg-mint-200'}`}
+  href={`/blog/tags/${encodeURIComponent(tag)}`}
+  class:list={[
+    "inline-flex items-center min-h-11 rounded-md font-sans font-medium border border-ink/50 dark:border-ivory/40 bg-paper-surface/60 dark:bg-obsidian-surface text-ink dark:text-ivory hover:border-brass-ink dark:hover:border-brass hover:text-brass-ink dark:hover:text-brass transition-colors",
+    size === "md" ? "px-3.5 py-2 text-sm" : "px-3 py-1.5 text-xs",
+  ]}
 >
-  {tag}
+  #{tag}
 </a>

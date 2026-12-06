@@ -1,103 +1,148 @@
 ---
 import Project from "./Project.astro";
-import Heading from "../ui/Heading.astro";
-import { Icon } from "astro-icon/components";
 import { getAllProjects } from "../../lib/posts";
+import { getProfile } from "../../lib/profile";
 
-const publishedPosts = await getAllProjects();
+const [publishedPosts, profile] = await Promise.all([
+  getAllProjects(),
+  getProfile(),
+]);
+
+const INITIAL_LIMIT = 6;
+const hasOverflow = publishedPosts.length > INITIAL_LIMIT;
+const githubUrl = profile.github_url || "https://github.com/bernardonogueira8";
 ---
 
 <section
-  class="bg-linear-to-t dark:from-[#0e0e10] from-white from-50% to-transparent to-100% scroll-m-16 relative pt-8 pb-32 max-2xl:px-8 max-md:pt-4"
   id="projects"
+  aria-labelledby="projects-heading"
+  class="border-b border-ink/12 dark:border-ivory/12 scroll-m-16"
 >
-  <div class="mx-auto max-w-7xl py-8">
-    <div class="flex gap-4 items-center justify-center text-center">
-      <Icon class="text-3xl dark:text-white text-blacktext" name="code" />
-      <Heading text="Projetos" textGradient="Completos" level={2} />
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-16 sm:py-20 space-y-10">
+    <!-- Editorial Section Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-ink/12 dark:border-ivory/12">
+      <div class="space-y-2 max-w-2xl">
+        <h2
+          id="projects-heading"
+          class="font-serif font-light text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.1] tracking-[-0.02em] text-ink dark:text-ivory"
+        >
+          Projetos <em class="font-normal italic text-brass-ink dark:text-brass">Selecionados</em>
+        </h2>
+        <p class="font-sans text-sm sm:text-base text-ink-muted dark:text-ivory-muted leading-relaxed">
+          Estudos de caso aplicados em Ciência de Dados, Business Intelligence, Saúde Pública e Machine Learning.
+        </p>
+      </div>
+
+      <a
+        href="/blog/"
+        class="inline-flex items-center gap-1.5 font-sans text-xs sm:text-sm font-medium text-brass-ink dark:text-brass hover:underline underline-offset-4 shrink-0 min-h-11"
+      >
+        <span>Todos os artigos e projetos</span>
+        <span aria-hidden="true">→</span>
+      </a>
     </div>
 
-    <p
-      class="z-2 text-center mx-auto text-lg max-xl:text-base max-w-2xl dark:text-gray-200 text-blacktext my-6 leading-6 font-medium"
-    >
-      Eu amo <b
-        class="bg-linear-to-r from-riptide-500 to-mint-500 dark:from-riptide-300 dark:to-mint-200 text-transparent bg-clip-text"
-        >transformar ideias em projetos reais.</b
-      >
-      <br /> Aqui mostro a vocês alguns dos <b
-        class="bg-linear-to-r from-riptide-500 to-mint-500 dark:from-riptide-300 dark:to-mint-200 text-transparent bg-clip-text"
-        >projetos.</b
-      > Trabalhei aplicando tecnologia, design e muita criatividade.
-      <b
-        class="bg-linear-to-r from-riptide-500 to-mint-500 dark:from-riptide-300 dark:to-mint-200 text-transparent bg-clip-text"
-        >Dá uma olhada!</b
-      >
-    </p>
-    <slot />
-  </div>
+    {publishedPosts.length === 0 ? (
+      <div class="border border-ink/15 dark:border-ivory/15 bg-paper-surface/50 dark:bg-obsidian-surface rounded-lg p-8 sm:p-10 text-center space-y-4">
+        <p class="font-serif text-2xl font-light text-ink dark:text-ivory">
+          Nenhum projeto publicado carregado no momento.
+        </p>
+        <p class="font-sans text-sm text-ink-muted dark:text-ivory-muted max-w-md mx-auto">
+          Você pode explorar os repositórios de código diretamente no GitHub ou acessar os artigos técnicos no blog.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a
+            href={githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center min-h-11 px-5 py-2.5 rounded-md text-sm font-medium bg-ink text-paper hover:bg-brass-ink dark:bg-brass dark:text-obsidian dark:hover:bg-brass-light transition-colors"
+          >
+            Ver no GitHub ↗
+          </a>
+          <a
+            href="/blog/"
+            class="inline-flex items-center justify-center min-h-11 px-5 py-2.5 rounded-md text-sm font-medium border border-ink/50 dark:border-ivory/40 text-ink dark:text-ivory hover:border-brass-ink dark:hover:border-brass transition-colors"
+          >
+            Ir para o Blog →
+          </a>
+        </div>
+      </div>
+    ) : (
+      <>
+        <div
+          id="containerProjects"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          {publishedPosts.map((post, index) => (
+            <div class={index >= INITIAL_LIMIT ? "extra-project hidden" : ""}>
+              <Project
+                url={`/blog/posts/${post.slug}`}
+                title={post.title}
+                description={post.description}
+                date={post.pub_date}
+                languages={post.languages || []}
+                image={
+                  post.image_url
+                    ? { url: post.image_url, alt: post.image_alt || post.title }
+                    : undefined
+                }
+              />
+            </div>
+          ))}
+        </div>
 
-  <div
-    id="containerProjects"
-    class="mx-auto max-w-7xl grid grid-cols-3 max-lg:grid-cols-2 max-md:grid-cols-1 gap-5 p-2 py-4 max-h-[150vh] overflow-hidden transition-[max-height] duration-500 ease-in-out"
-  >
-    {
-      publishedPosts.map((post) => (
-        <Project
-          url={`/blog/posts/${post.slug}`}
-          title={post.title}
-          description={post.description}
-          date={post.pub_date}
-          languages={post.languages}
-          image={post.image_url ? { url: post.image_url, alt: post.image_alt || post.title } : undefined}
-        />
-      ))
-    }
+        <!-- Normal-flow footer actions (zero absolute overlay clipping, zero nested button/anchor) -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-ink/10 dark:border-ivory/10">
+          <p class="font-mono text-xs tabular-nums text-ink-muted dark:text-ivory-muted">
+            <span id="projectsCountLabel">
+              Exibindo {Math.min(INITIAL_LIMIT, publishedPosts.length)} de {publishedPosts.length} projetos
+            </span>
+          </p>
 
-  </div>
+          <div class="flex flex-wrap items-center gap-3">
+            {hasOverflow && (
+              <button
+                type="button"
+                id="moreProjectsBtn"
+                aria-expanded="false"
+                data-total={publishedPosts.length}
+                class="inline-flex items-center justify-center min-h-11 px-5 py-2.5 rounded-md text-sm font-medium border border-ink/50 dark:border-ivory/40 text-ink dark:text-ivory hover:border-brass-ink dark:hover:border-brass hover:text-brass-ink dark:hover:text-brass transition-colors cursor-pointer"
+              >
+                Ver todos os {publishedPosts.length} projetos
+              </button>
+            )}
 
-  <div
-    id="moreProjects"
-    class="absolute bottom-0 left-0 w-full flex justify-center text-center bg-linear-to-t from-[#FBFEFD] dark:from-[#0e0e10] from-55% to-transparent to-100% pb-30 pt-52"
-  >
-    <button
-      class="absolute font-bold cursor-pointer text-mint-400 dark:text-mint-100 hover:text-mint-500 dark:hover:text-mint-300 transition-all"
-    >
-      Veja mais projetos...
-    </button>
+            <a
+              href="/blog/"
+              class="inline-flex items-center justify-center gap-1.5 min-h-11 px-5 py-2.5 rounded-md text-sm font-medium bg-ink text-paper hover:bg-brass-ink dark:bg-brass dark:text-obsidian dark:hover:bg-brass-light transition-colors"
+            >
+              <span>Continuar explorando no Blog</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </>
+    )}
   </div>
-  <div id="morePost"
-  class="absolute bottom-0 left-0 w-full flex justify-center text-center bg-linear-to-t from-[#FBFEFD] dark:from-[#0e0e10] pb-30 pt-52 hidden"
-  >
-  <button
-      class="absolute font-bold cursor-pointer text-mint-400 dark:text-mint-100 hover:text-mint-500 dark:hover:text-mint-300 transition-all"
-    >
-      <a href="/blog/">
-        Continue explorando: meu blog está repleto de outros artigos esperando por você.
-      </a>
-    </button>
-  </div>
-  
 </section>
 
 <script>
-  document.querySelector("#moreProjects")?.addEventListener("click", () => {
-    const container = document.querySelector("#containerProjects");
-    const moreProjectsBtn = document.querySelector("#moreProjects");
-    
-    if (container && moreProjectsBtn) {
-      const morePost = document.querySelector("#morePost");
-      // Expand container to show all projects
-      container.classList.remove("h-[150vh]");
-      container.classList.remove("h-auto");
-      container.classList.remove("max-h-[150vh]");
+  document.addEventListener("DOMContentLoaded", () => {
+    const moreBtn = document.getElementById("moreProjectsBtn");
+    const countLabel = document.getElementById("projectsCountLabel");
+    if (!moreBtn) return;
 
-      // Hide the "View More" button after animation completes
-      moreProjectsBtn.classList.add("hidden");
-      setTimeout(() => {
-        moreProjectsBtn.classList.add("hidden");
-      }, 500);
+    moreBtn.addEventListener("click", () => {
+      document.querySelectorAll(".extra-project").forEach((el) => {
+        el.classList.remove("hidden");
+      });
+      moreBtn.setAttribute("aria-expanded", "true");
+      moreBtn.classList.add("hidden");
 
-      morePost.classList.remove('hidden');
-    }
+      const total = moreBtn.getAttribute("data-total");
+      if (countLabel && total) {
+        countLabel.textContent = `Exibindo todos os ${total} projetos`;
+      }
+    });
   });
 </script>

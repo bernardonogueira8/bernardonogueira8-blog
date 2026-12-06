@@ -1,11 +1,9 @@
 ---
-import Button from "../ui/Button.astro";
-import Heading from "../ui/Heading.astro";
-import Tools from "../portfolio/Tools.astro";
-import { Icon } from "astro-icon/components";
-import Hobbies from "../portfolio/Hobbies.astro";
 import ThemeProfileImage from "../ui/ThemeProfileImage.astro";
 import { getProfile } from "../../lib/profile";
+import { getExperiences } from "../../lib/experiences";
+import { getAllProjects } from "../../lib/posts";
+import { getCertificatesStore, calculateTotalHours } from "../../lib/certificates";
 import type { Profile } from "../../lib/supabase";
 
 interface Props {
@@ -13,231 +11,250 @@ interface Props {
 }
 
 const { profile: propProfile } = Astro.props as Props;
-const profile = propProfile || (await getProfile());
+const [profile, experiences, projects, certificatesStore] = await Promise.all([
+  propProfile ? Promise.resolve(propProfile) : getProfile(),
+  getExperiences(),
+  getAllProjects(),
+  getCertificatesStore(),
+]);
 
 const {
   profile_alt,
   profile_image,
   profile_name,
-  profile_title,
   bio_summary,
   available_for_work,
-  email,
-  github_url,
-  portfolio_image,
   contact_button_text,
 } = profile;
+
+const certificates = certificatesStore.items;
+const totalHours = calculateTotalHours(certificates);
+const formacoesCount = certificates.filter((c) => c.category === "formacao").length;
+const eventosCount = certificates.filter((c) => c.category === "evento").length;
+const cursosCount = certificates.filter((c) => c.category === "curso").length;
+
+const topExp1 = experiences[0];
+const topExp2 = experiences[1];
+const latestProject = projects[0];
+
+function formatCompactPeriod(period: string): string {
+  return period.replace(/Presente/i, "Atual").replace(/\s*-\s*/, "–");
+}
+
+const highlights = [
+  topExp1
+    ? {
+        meta: formatCompactPeriod(topExp1.period),
+        title: `${topExp1.title} — ${topExp1.company}`,
+        href: "/#experience",
+      }
+    : null,
+  topExp2
+    ? {
+        meta: formatCompactPeriod(topExp2.period),
+        title: `${topExp2.title} — ${topExp2.company}`,
+        href: "/#experience",
+      }
+    : null,
+  latestProject
+    ? {
+        meta: `Projeto · ${(latestProject.languages?.[0] || "Dados").toUpperCase()}`,
+        title: latestProject.title,
+        href: `/blog/posts/${latestProject.slug}`,
+      }
+    : {
+        meta: "Projetos · Dados & ML",
+        title: "Estudos de caso em Ciência de Dados, BI e Saúde Pública",
+        href: "/#projects",
+      },
+  {
+    meta: `Lattes · ${certificates.length} registros`,
+    title: `${formacoesCount} Formações, ${eventosCount} Eventos e ${cursosCount} Cursos (${totalHours.toLocaleString("pt-BR")}h)`,
+    href: "/certificados",
+  },
+].filter(Boolean) as { meta: string; title: string; href: string }[];
 ---
 
 <section
-  class="scroll-m-16 px-8 max-sm:px-4 py-8"
   id="home"
-  aria-label="Perfil profissional e introdução"
+  aria-label="Apresentação e destaques"
+  class="border-b border-ink/12 dark:border-ivory/12 scroll-m-16"
 >
-  <div
-    class="mx-auto mb-4 h-96 w-full max-w-7xl rounded-2xl bg-linear-to-r from-sunset-300 dark:from-fire-600 to-sunset-50 dark:to-fire-200/5 hover:to-sunset-300/30 dark:hover:to-fire-600/30 p-[.2rem] max-md:h-auto"
-  >
-    <div
-      class="group relative z-0 flex h-full items-center justify-center gap-8 overflow-hidden rounded-2xl bg-linear-to-tr from-fire-100 to-sunset-50 p-4 transition-all hover:shadow-[0_10px_50px_rgba(251,146,60,1)] dark:bg-linear-to-r dark:from-fire-950 dark:to-zinc-950 dark:overflow-hidden max-md:w-full max-md:gap-3 max-lg:gap-2 max-sm:flex-col dark:before:bg-[radial-gradient(circle,rgb(251,146,60)_0,rgba(194,65,12,1)_100%)] before:bg-[radial-gradient(circle,rgba(251,146,60,1)_0,rgba(251,146,60,1)_100%)] before:absolute before:left-65 before:top-10 before:h-[40%] before:aspect-square before:rounded-full before:blur-3xl before:opacity-80 before:-z-10 before:transition hover:before:animate-pulse"
-    >
-      <div class="aspect-square h-4/5 max-md:size-32">
-        <div
-          class="group-hover:scale-105 relative z-10 flex w-full cursor-pointer items-center overflow-hidden rounded-full p-[2px] transition-all duration-500"
-        >
-          <div
-            class="absolute inset-0 h-full w-full rounded-full from-transparent to-fire-500 dark:from-transparent dark:to-sunset-300 animate-rotate-border bg-conic/[from_var(--border-angle)]"
-          >
-          </div>
-          <div class="relative z-20 flex w-full rounded-full bg-fire-900">
-            <ThemeProfileImage
-              lightImage={profile.profile_image_light || profile_image || "/profile-light.png"}
-              darkImage={profile.profile_image_dark || profile_image || "/profile-dark.png"}
-              alt={profile_alt}
-              class="w-full aspect-square"
-              shape="rounded-full"
-              link="/about-me"
-              linkAriaLabel="Ver página sobre mim"
-            />
-          </div>
-        </div>
-      </div>
-
-      <div
-        class="flex h-full w-7/12 flex-col justify-center gap-4 p-4 max-md:w-full max-md:gap-2"
-      >
-        {
-          available_for_work && (
-            <span
-              class="relative inline-flex items-center text-xs font-semibold leading-0 dark:text-white text-blacktext max-md:font-medium max-sm:justify-center"
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-8 sm:py-10 lg:py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0 items-stretch">
+      <!-- Left Plate (~42%): Framed Editorial Portrait + Architectural Brass Geometry -->
+      <div class="lg:col-span-5 lg:pr-10 lg:border-r lg:border-ink/12 dark:lg:border-ivory/12 flex flex-col">
+        <div class="relative flex flex-col flex-1 border border-ink/15 dark:border-ivory/15 bg-paper-surface/60 dark:bg-obsidian-surface overflow-hidden">
+          <!-- Framed natural portrait centered over architectural brass geometry -->
+          <div class="relative flex-1 min-h-[360px] sm:min-h-[430px] lg:min-h-[470px] flex items-center justify-center p-6 sm:p-8 overflow-hidden bg-paper-surface/60 dark:bg-obsidian">
+            <!-- Crisp architectural brass coordinate & geodesic SVG linework behind frame -->
+            <svg
+              class="hero-geometry pointer-events-none absolute inset-0 z-0 w-full h-full text-brass-ink/30 dark:text-brass/35"
+              viewBox="0 0 480 540"
+              fill="none"
+              preserveAspectRatio="xMidYMid slice"
+              aria-hidden="true"
             >
-              <span
-                class="before:mr-2 before:block before:h-1.5 before:w-1.5 before:rounded-full before:bg-orange-400 before:shadow-[0px_0px_0px_3px_rgba(251,146,60,0.5)] before:animate-pulse before:content-['']"
-              ></span>
-              Disponível para trabalho
-            </span>
-          )
-        }
+              <!-- Vertical & horizontal coordinate axes -->
+              <line class="geo-line" x1="240" y1="22" x2="240" y2="518" stroke="currentColor" stroke-width="0.85" />
+              <line class="geo-line" x1="24" y1="312" x2="456" y2="312" stroke="currentColor" stroke-width="0.85" />
+              <!-- Axis arrowheads -->
+              <path d="M236 32 L240 20 L244 32" stroke="currentColor" stroke-width="1" />
+              <path d="M446 308 L458 312 L446 316" stroke="currentColor" stroke-width="1" />
+              <!-- Concentric geodesic arcs -->
+              <circle class="geo-arc" cx="240" cy="264" r="190" stroke="currentColor" stroke-width="0.9" />
+              <circle cx="240" cy="264" r="154" stroke="currentColor" stroke-width="0.65" stroke-dasharray="3 6" />
+              <ellipse class="geo-arc" cx="240" cy="264" rx="214" ry="126" transform="rotate(-18 240 264)" stroke="currentColor" stroke-width="0.7" />
+              <ellipse class="geo-arc" cx="240" cy="264" rx="178" ry="102" transform="rotate(22 240 264)" stroke="currentColor" stroke-width="0.6" />
+              <!-- Graduated precision ruler on right edge -->
+              <line x1="432" y1="146" x2="432" y2="338" stroke="currentColor" stroke-width="0.75" />
+              <line x1="426" y1="146" x2="438" y2="146" stroke="currentColor" stroke-width="0.85" />
+              <line x1="428" y1="170" x2="436" y2="170" stroke="currentColor" stroke-width="0.65" />
+              <line x1="428" y1="194" x2="436" y2="194" stroke="currentColor" stroke-width="0.65" />
+              <line x1="426" y1="218" x2="438" y2="218" stroke="currentColor" stroke-width="0.85" />
+              <line x1="428" y1="242" x2="436" y2="242" stroke="currentColor" stroke-width="0.65" />
+              <line x1="428" y1="266" x2="436" y2="266" stroke="currentColor" stroke-width="0.65" />
+              <line x1="426" y1="290" x2="438" y2="290" stroke="currentColor" stroke-width="0.85" />
+              <line x1="428" y1="314" x2="436" y2="314" stroke="currentColor" stroke-width="0.65" />
+              <line x1="426" y1="338" x2="438" y2="338" stroke="currentColor" stroke-width="0.85" />
+              <!-- Diagonal tangent -->
+              <line class="geo-line" x1="64" y1="444" x2="410" y2="98" stroke="currentColor" stroke-width="0.6" />
+            </svg>
 
-        <h1
-          class="text-4xl font-black leading-none text-blacktext dark:text-white max-xl:text-3xl max-lg:text-2xl max-sm:text-center"
-        >
-          {profile_name} 👋
-        </h1>
-        <p
-          class="mb-0 text-lg font-semibold leading-8 text-blacktext dark:text-gray-200 max-xl:text-base"
-        >
-          <span
-            class="bg-linear-to-r from-fire-500 to-sunset-500 bg-clip-text font-black text-transparent dark:from-fire-300 dark:to-sunset-200"
-            >{profile_title}</span
-          > - {bio_summary}
-        </p>
-
-        <div class="flex gap-4 max-sm:flex-col max-sm:items-center">
-          <Button
-            link={"mailto:" + email}
-            text={contact_button_text || "Fale Comigo"}
-            iconName="envelope"
-          />
-          <Button
-            link="/about-me"
-            text="Sobre Mim"
-            iconName="person"
-            variant="dark"
-          />
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div
-    class="mx-auto grid max-w-7xl grid-cols-1 sm:grid-cols-2 md:grid-cols-4 md:grid-rows-2 gap-4 max-sm:gap-3.5 h-auto md:h-[580px] lg:h-[620px] xl:h-[680px]"
-  >
-    <!-- Projetos -->
-    <div
-      class="col-span-1 sm:col-span-2 md:col-span-2 md:row-span-2 md:col-start-1 md:row-start-1 rounded-2xl bg-linear-to-r from-sunset-300 dark:from-fire-600 to-sunset-50 dark:to-fire-200/5 p-[.2rem] hover:to-sunset-300/30 dark:hover:to-fire-600/30 transition-all duration-300 hover:scale-[1.01]"
-    >
-      <article
-        class="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl bg-linear-to-br from-fire-100 to-sunset-50 dark:from-fire-950 dark:to-zinc-950 p-6 sm:p-8 transition-all hover:shadow-[0_20px_50px_rgba(251,146,60,0.4)] dark:before:bg-[radial-gradient(circle,rgb(251,146,60)_0,rgba(194,65,12,1)_100%)] before:bg-[radial-gradient(circle,rgba(251,146,60,1)_0,rgba(251,146,60,1)_100%)] before:absolute before:left-1/2 before:bottom-30 before:h-[30%] before:aspect-square before:rounded-full before:blur-3xl before:opacity-70 before:transition before:-z-0 hover:before:animate-pulse xl:before:bottom-2/5"
-      >
-        <a
-          href="#projects"
-          class="absolute left-0 top-0 z-40 h-full w-full bg-transparent"
-          aria-label="Ver seção de projetos"></a>
-        <div>
-          <div class="flex items-center gap-3">
-            <div class="flex items-center justify-center size-9 sm:size-10 rounded-xl bg-sunset-500/10 dark:bg-fire-500/15 text-sunset-500 dark:text-sunset-300 border border-sunset-500/20 shadow-2xs">
-              <Icon
-                class="size-5 sm:size-6"
-                name="code"
-                aria-hidden="true"
-              />
+            <!-- Crisp passe-partout editorial portrait frame (natural colors, zero transparency overlay) -->
+            <div class="relative z-10 w-56 h-72 sm:w-64 sm:h-80 lg:w-72 lg:h-[22.5rem] p-2 border border-brass-ink/45 dark:border-brass/45 bg-paper dark:bg-obsidian">
+              <div class="w-full h-full border border-ink/12 dark:border-ivory/12 overflow-hidden">
+                <ThemeProfileImage
+                  lightImage={profile.profile_image_light || profile_image || "/profile-light.png"}
+                  darkImage={profile.profile_image_dark || profile_image || "/profile-dark.png"}
+                  alt={profile_alt || `Retrato de ${profile_name}`}
+                  class="w-full h-full"
+                  shape="rounded-none"
+                  link="/about-me"
+                  linkAriaLabel={`Conhecer a trajetória completa de ${profile_name}`}
+                />
+              </div>
             </div>
-            <Heading text="Projetos" level={3} />
           </div>
-          <p
-            class="z-2 my-4 sm:my-6 text-base sm:text-lg font-semibold leading-relaxed dark:text-gray-200 text-blacktext max-w-[92%]"
-          >
-            Adoro <span
-              class="bg-linear-to-r from-fire-500 to-sunset-500 bg-clip-text font-black text-transparent dark:from-fire-300 dark:to-sunset-200"
-              >transformar ideias em projetos reais.</span
-            >
-            <br /> Aqui apresento alguns dos <span
-              class="bg-linear-to-r from-fire-500 to-sunset-500 bg-clip-text font-black text-transparent dark:from-fire-300 dark:to-sunset-200"
-              >desenvolvimentos</span
-            > em que trabalhei, aplicando tecnologia, design e muita criatividade.
-            <span
-              class="bg-linear-to-r from-fire-500 to-sunset-500 font-black bg-clip-text text-transparent dark:from-fire-300 dark:to-sunset-200"
-              >Confira!</span
-            >
+
+          <!-- Quiet bottom caption strip (proportional sans matching Comp C) -->
+          <div class="border-t border-ink/12 dark:border-ivory/12 px-4 py-3 bg-paper dark:bg-obsidian text-center">
+            <p class="font-sans text-xs text-ink-muted dark:text-ivory-muted">
+              Salvador, BA · Ciência de Dados · Educação Matemática · Gastronomia
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Rail (~58%): Thesis, Primary Actions & Indexed "Em Destaque" -->
+      <div class="lg:col-span-7 lg:pl-10 flex flex-col justify-between gap-8">
+        <!-- Thesis & Actions -->
+        <div class="space-y-5">
+          <h1 class="font-serif font-light text-4xl sm:text-5xl xl:text-[3.5rem] leading-[1.06] tracking-[-0.02em] text-ink dark:text-ivory text-balance">
+            Dados aplicados à saúde pública e ao ensino da matemática.
+          </h1>
+
+          <p class="font-sans text-base sm:text-lg text-ink-muted dark:text-ivory-muted max-w-[60ch] leading-relaxed">
+            {bio_summary}
           </p>
-        </div>
-        <div class="relative overflow-hidden rounded-xl mt-2 flex items-center justify-center">
-          <img
-            class="w-full object-cover rounded-xl transition-all ease-in-out duration-500 group-hover:scale-105"
-            src={portfolio_image}
-            alt="Visualização de interfaces de projetos desenvolvidos."
-            loading="lazy"
-            width="480"
-            height="320"
-          />
-        </div>
-      </article>
-    </div>
 
-    <!-- Tech Stack -->
-    <div
-      class="col-span-1 sm:col-span-2 md:col-span-2 md:col-start-3 md:row-start-1 rounded-2xl bg-linear-to-r from-sunset-300 dark:from-fire-600 to-sunset-50 dark:to-fire-200/5 hover:to-sunset-300/30 dark:hover:to-fire-600/30 p-[.2rem] transition-all duration-300 hover:scale-[1.01] hover:shadow-[0_12px_40px_rgba(251,146,60,0.35)]"
-    >
-      <article
-        class="group relative z-0 flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl bg-linear-to-tr from-fire-100 to-sunset-50 p-6 dark:bg-linear-to-br dark:from-zinc-950 dark:via-zinc-900 dark:to-fire-950/40 dark:overflow-hidden max-md:p-5 gap-4 dark:before:bg-[radial-gradient(circle,rgb(251,146,60)_0,rgba(194,65,12,1)_100%)] before:bg-[radial-gradient(circle,rgba(251,146,60,1)_0,rgba(251,146,60,1)_100%)] before:absolute before:left-30 before:-bottom-0 before:h-[80%] before:aspect-square before:rounded-full before:blur-3xl dark:before:opacity-80 before:opacity-30 before:-z-10 before:transition"
-      >
-        <div class="flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <div class="flex items-center justify-center size-9 sm:size-10 rounded-xl bg-sunset-500/10 dark:bg-fire-500/15 text-sunset-500 dark:text-sunset-300 border border-sunset-500/20 shadow-2xs">
-              <Icon class="size-5 sm:size-6" name="dashboard" aria-hidden="true" />
-            </div>
-            <Heading text="Tech" textGradient="Stack" level={3} />
+          {available_for_work && (
+            <p class="inline-flex items-center gap-2 font-sans text-xs sm:text-sm text-ink-muted dark:text-ivory-muted">
+              <span class="size-2 rounded-full bg-brass-ink dark:bg-brass shrink-0" aria-hidden="true"></span>
+              <span>Disponível para trabalho e colaborações em Dados, BI e Educação</span>
+            </p>
+          )}
+
+          <!-- Primary Dual-Audience Action Bar -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href="#contact"
+              class="inline-flex items-center justify-center min-h-11 px-5 py-2.5 rounded-md text-sm font-medium bg-ink text-paper hover:bg-brass-ink dark:bg-brass dark:text-obsidian dark:hover:bg-brass-light transition-colors"
+            >
+              {contact_button_text || "Fale Comigo"}
+            </a>
+
+            <a
+              href="/certificados"
+              class="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 rounded-md text-sm font-medium border border-ink/50 dark:border-ivory/40 text-ink dark:text-ivory hover:border-brass-ink dark:hover:border-brass hover:text-brass-ink dark:hover:text-brass transition-colors"
+            >
+              <span>Acervo Lattes</span>
+              <span class="font-mono text-xs tabular-nums text-brass-ink dark:text-brass">
+                · {totalHours.toLocaleString("pt-BR")}h
+              </span>
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            <a
+              href="/blog/"
+              class="inline-flex items-center justify-center gap-1.5 min-h-11 px-3 py-2.5 text-sm font-medium text-ink dark:text-ivory hover:text-brass-ink dark:hover:text-brass underline-offset-4 hover:underline transition-colors"
+            >
+              <span>Ler Blog</span>
+              <span aria-hidden="true">→</span>
+            </a>
           </div>
         </div>
 
-        <div class="overflow-y-auto max-h-[170px] sm:max-h-[190px] md:max-h-[200px] lg:max-h-[230px] pr-1 scrollbar-thin scrollbar-thumb-sunset-500/30 scrollbar-track-transparent">
-          <Tools />
-        </div>
-      </article>
-    </div>
-
-    <!-- GitHub Repo Card -->
-    <div
-      class="col-span-1 sm:col-span-1 md:col-span-1 md:col-start-3 md:row-start-2 rounded-2xl bg-linear-to-r from-sunset-300 dark:from-fire-600 to-sunset-50 dark:to-fire-200/5 hover:to-sunset-300/30 dark:hover:to-fire-600/30 p-[.2rem] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_20px_50px_rgba(251,146,60,0.35)] z-10"
-    >
-      <div class="h-full w-full overflow-hidden rounded-2xl dark:bg-zinc-900">
-        <div
-          class="relative h-full w-full overflow-hidden rounded-2xl bg-linear-to-tr from-fire-100 to-sunset-50 dark:from-transparent dark:bg-linear-to-bl dark:to-transparent"
-        >
-          <a
-            target="_blank"
-            href={github_url}
-            aria-label="Ver repositório deste site no GitHub"
-            class="block h-full w-full"
-          >
-            <div
-              class="group relative flex h-full flex-col justify-between p-6 max-md:p-5 dark:before:bg-[radial-gradient(circle,rgb(251,146,60)_0,rgba(194,65,12,1)_100%)] before:bg-[radial-gradient(circle,rgba(251,146,60,1)_0,rgba(251,146,60,1)_100%)] before:absolute before:left-30 before:bottom-30 before:h-[30%] before:aspect-square before:rounded-full before:blur-3xl before:opacity-90 before:transition before:z-0 xl:before:bottom-10"
+        <!-- Indexed Highlights Ledger (inside first viewport) -->
+        <div>
+          <div class="flex items-baseline justify-between gap-4 pb-2 border-b border-ink/15 dark:border-ivory/15">
+            <h2 class="font-serif font-light text-2xl sm:text-[1.75rem] text-ink dark:text-ivory">
+              Em Destaque
+            </h2>
+            <a
+              href="/about-me"
+              class="inline-flex items-center min-h-11 font-sans text-xs sm:text-sm font-medium text-brass-ink dark:text-brass hover:underline underline-offset-4"
             >
-              <div class="z-2">
-                <Heading text="Gostou do design deste site?" level={3} />
-              </div>
+              Perfil completo ↗
+            </a>
+          </div>
 
-              <div class="flex items-center justify-between mt-auto pt-2 z-2">
-                <span class="text-xs font-semibold text-sunset-600 dark:text-sunset-300 group-hover:underline">Ver no GitHub →</span>
-              </div>
-
-              <Icon
-                class="absolute -bottom-8 -right-8 size-36 sm:size-44 text-sunset-500/20 dark:text-sunset-500/15 group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 pointer-events-none"
-                name="github"
-                aria-hidden="true"
-              />
-            </div>
-          </a>
+          <ul class="divide-y divide-ink/12 dark:divide-ivory/12 border-b border-ink/12 dark:border-ivory/12">
+            {highlights.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="group grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline py-3.5 px-2 -mx-2 rounded hover:bg-ink/[0.03] dark:hover:bg-ivory/[0.03] transition-colors"
+                >
+                  <span class="sm:col-span-4 font-mono text-xs tabular-nums text-brass-ink dark:text-brass">
+                    {item.meta}
+                  </span>
+                  <span class="sm:col-span-7 font-sans text-sm sm:text-[0.9375rem] text-ink dark:text-ivory group-hover:text-brass-ink dark:group-hover:text-brass transition-colors">
+                    {item.title}
+                  </span>
+                  <span
+                    class="hidden sm:inline-block sm:col-span-1 text-right font-mono text-xs text-ink-muted dark:text-ivory-muted group-hover:text-brass-ink dark:group-hover:text-brass motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5 transition-all"
+                    aria-hidden="true"
+                  >
+                    ↗
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-    </div>
-
-    <!-- Além do Código -->
-    <div
-      class="col-span-1 sm:col-span-1 md:col-span-1 md:col-start-4 md:row-start-2 rounded-2xl bg-linear-to-r from-sunset-300 dark:from-fire-600 to-sunset-50 dark:to-fire-200/5 hover:to-sunset-300/30 dark:hover:to-fire-600/30 p-[.1rem] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_12px_40px_rgba(251,146,60,0.35)]"
-    >
-      <article
-        class="group relative z-0 flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl bg-linear-to-tr from-fire-100 to-sunset-50 p-6 dark:bg-linear-to-br dark:from-zinc-950 dark:via-zinc-900 dark:to-fire-950/40 dark:overflow-hidden max-md:p-5 gap-3 dark:before:bg-[radial-gradient(circle,rgb(251,146,60)_0,rgba(194,65,12,1)_100%)] before:bg-[radial-gradient(circle,rgba(251,146,60,1)_0,rgba(251,146,60,1)_100%)] before:absolute before:-right-10 before:-bottom-10 before:size-44 before:aspect-square before:rounded-full before:blur-3xl dark:before:opacity-80 before:opacity-30 before:-z-10 before:transition"
-      >
-        <div class="flex flex-col gap-2">
-          <div class="flex items-center gap-3">
-            <Heading text="Além do" textGradient="Código" level={3} />
-          </div>
-        </div>
-        <div class="overflow-y-auto pr-1 scrollbar-thin scrollbar-thumb-sunset-500/30 scrollbar-track-transparent">
-          <Hobbies />
-        </div>
-      </article>
     </div>
   </div>
 </section>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .geo-arc {
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 0;
+      animation: geo-draw 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes geo-draw {
+      from {
+        stroke-dashoffset: 260;
+        opacity: 0.4;
+      }
+      to {
+        stroke-dashoffset: 0;
+        opacity: 1;
+      }
+    }
+  }
+</style>

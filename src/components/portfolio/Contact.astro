@@ -1,42 +1,107 @@
 ---
-import Heading from "../ui/Heading.astro";
-import Button from "../ui/Button.astro";
 import { getProfile } from "../../lib/profile";
 
 const profile = await getProfile();
 const contactSectionTitle = profile.contact_title || "Quer transformar dados em insights?";
-const contactSectionSubtitle = profile.contact_subtitle || "Vamos conversar!";
-const contactSectionButtonText = profile.contact_button_text || "Fale Comigo";
+const contactSectionSubtitle = profile.contact_subtitle || "Vamos conversar.";
+const contactSectionButtonText = profile.contact_button_text || "Enviar E-mail";
 const email = profile.email || "bernardonogueira8@hotmail.com";
-const contactSectionButtonIcon = "paperplane";
+const linkedinUrl = profile.linkedin_url || "https://www.linkedin.com/in/bernardonogueira8";
 ---
 
-<section>
-  <div
-    class="w-full border-b bg-linear-to-b from-mint-100 to-transparent dark:from-mint-800 dark:border-mint-950 border-mint-100"
-  >
-    <div class="mx-auto max-w-5xl px-8 py-24 max-sm:py-12">
-      <div
-        class="flex items-center justify-between max-sm:flex-col max-sm:gap-8 max-sm:text-center"
-      >
-        <div class="max-w-lg">
-          <Heading
-            text={contactSectionTitle}
-            textGradient={contactSectionSubtitle}
-            level={2}
-          />
-        </div>
-        <div
-          class="transition-all duration-500 group-hover:animate-jump group-hover:animate-duration-[300ms] group-hover:animate-ease-in-out group-hover:scale-105 hover:scale-125"
+<section
+  id="contact"
+  aria-labelledby="contact-heading"
+  class="border-t border-ink/12 dark:border-ivory/12 bg-paper-surface/55 dark:bg-obsidian-surface/70 scroll-m-16"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-16 sm:py-20">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+      <div class="space-y-3 max-w-xl">
+        <h2
+          id="contact-heading"
+          class="font-serif font-light text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.1] tracking-[-0.02em] text-ink dark:text-ivory text-balance"
         >
-          <Button
-            variant="big"
-            link={`mailto:${email}`}
-            text={contactSectionButtonText}
-            iconName={contactSectionButtonIcon}
-          />
-        </div>
+          {contactSectionTitle}{" "}
+          <em class="font-normal italic text-brass-ink dark:text-brass">
+            {contactSectionSubtitle}
+          </em>
+        </h2>
+        <p class="font-sans text-sm sm:text-base text-ink-muted dark:text-ivory-muted leading-relaxed">
+          Disponível para projetos em Ciência de Dados e Business Intelligence, colaborações acadêmicas em Educação Matemática e palestras.
+        </p>
+        <p class="font-mono text-xs sm:text-sm text-ink dark:text-ivory select-all pt-1">
+          {email}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a
+          href={`mailto:${email}`}
+          class="inline-flex items-center justify-center min-h-11 px-5 py-2.5 rounded-md text-sm font-medium bg-ink text-paper hover:bg-brass-ink dark:bg-brass dark:text-obsidian dark:hover:bg-brass-light transition-colors"
+        >
+          {contactSectionButtonText}
+        </a>
+
+        <button
+          type="button"
+          id="copyContactEmailBtn"
+          data-email={email}
+          class="inline-flex items-center justify-center min-h-11 px-5 py-2.5 rounded-md text-sm font-medium border border-ink/50 dark:border-ivory/40 text-ink dark:text-ivory hover:border-brass-ink dark:hover:border-brass hover:text-brass-ink dark:hover:text-brass transition-colors cursor-pointer"
+        >
+          Copiar e-mail
+        </button>
+
+        <a
+          href={linkedinUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-1.5 min-h-11 px-4 py-2.5 rounded-md text-sm font-medium border border-ink/50 dark:border-ivory/40 text-ink dark:text-ivory hover:border-brass-ink dark:hover:border-brass hover:text-brass-ink dark:hover:text-brass transition-colors"
+        >
+          <span>LinkedIn</span>
+          <span aria-hidden="true">↗</span>
+        </a>
       </div>
     </div>
+
+    <p
+      id="copyContactEmailStatus"
+      role="status"
+      aria-live="polite"
+      class="sr-only mt-3 font-sans text-xs text-brass-ink dark:text-brass"
+    ></p>
   </div>
 </section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const copyBtn = document.getElementById("copyContactEmailBtn");
+    const statusEl = document.getElementById("copyContactEmailStatus");
+    if (!copyBtn) return;
+
+    copyBtn.addEventListener("click", async () => {
+      const email = copyBtn.getAttribute("data-email") || "";
+      if (!email) return;
+      try {
+        await navigator.clipboard.writeText(email);
+        const original = copyBtn.textContent;
+        copyBtn.textContent = "E-mail copiado";
+        if (statusEl) {
+          statusEl.classList.remove("sr-only");
+          statusEl.textContent = `Endereço ${email} copiado para a área de transferência.`;
+        }
+        setTimeout(() => {
+          copyBtn.textContent = original || "Copiar e-mail";
+          if (statusEl) {
+            statusEl.classList.add("sr-only");
+            statusEl.textContent = "";
+          }
+        }, 2800);
+      } catch (e) {
+        if (statusEl) {
+          statusEl.classList.remove("sr-only");
+          statusEl.textContent = `Copie manualmente: ${email}`;
+        }
+      }
+    });
+  });
+</script>

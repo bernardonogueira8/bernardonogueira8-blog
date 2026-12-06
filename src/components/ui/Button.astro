@@ -1,166 +1,60 @@
 ---
+import { Icon } from "astro-icon/components";
+
 type ButtonVariant = "default" | "big" | "dark";
 
 interface Props {
-    link: string;
-    text: string;
-    iconName?: string;
-    variant?: ButtonVariant;
-    ariaLabel?: string;
-    disabled?: boolean;
-    isLoading?: boolean;
-    isExternal?: boolean;
-    isActive?: boolean;
-    class?: string;
+  link: string;
+  text: string;
+  iconName?: string;
+  variant?: ButtonVariant;
+  ariaLabel?: string;
+  disabled?: boolean;
+  isExternal?: boolean;
+  class?: string;
 }
 
-const { 
-    link, 
-    text, 
-    iconName, 
-    variant = "default", 
-    ariaLabel,
-    disabled = false,
-    isLoading = false,
-    isExternal = false,
-    isActive = false,
-    class: className = ""
+const {
+  link,
+  text,
+  iconName,
+  variant = "default",
+  ariaLabel,
+  disabled = false,
+  isExternal = false,
+  class: className = "",
 } = Astro.props as Props;
-import { Icon } from "astro-icon/components";
 
-// Common base classes for all buttons
-const baseClasses = `
-    z-2 
-    text-center 
-    cursor-pointer 
-    leading-none 
-    hover:scale-110 
-    w-fit 
-    font-medium 
-    flex 
-    gap-2 
-    transition-all 
-    ease-in-out 
-    justify-center 
-    items-center 
-    rounded-full
-    disabled:opacity-50
-    disabled:cursor-not-allowed
-    disabled:hover:scale-100
-    disabled:hover:bg-none
-    disabled:hover:shadow-none
-    aria-disabled:opacity-50
-    aria-disabled:cursor-not-allowed
-    aria-disabled:hover:scale-100
-    aria-disabled:hover:bg-none
-    aria-disabled:hover:shadow-none
-`;
+const baseClasses =
+  "inline-flex items-center justify-center gap-2 rounded-md font-sans font-medium leading-none transition-colors cursor-pointer min-h-11";
 
-// Specific classes for each variant
-const variantClasses = {
-    default: `
-        text-blacktext/90 
-        dark:text-mint-50 
-        dark:hover:text-white 
-        px-6 
-        py-4 
-        max-xl:px-5 
-        max-sm:py-2 
-        max-sm:px-3 
-        text-lg 
-        max-xl:text-base 
-        max-sm:text-sm 
-        hover:bg-linear-to-l 
-        bg-linear-to-r 
-        from-riptide-300 
-        to-mint-300 
-        dark:from-riptide-500 
-        dark:to-mint-500
-    `,
-    big: `
-        font-normal 
-        gap-3 
-        max-md:gap-1 
-        text-blacktext 
-        dark:text-mint-50 
-        dark:hover:text-white 
-        px-8 
-        max-sm:py-3 
-        py-5 
-        max-xl:px-6 
-        max-sm:px-3 
-        text-2xl 
-        max-xl:text-xl 
-        max-sm:text-lg 
-        hover:bg-linear-to-l 
-        bg-linear-to-r 
-        from-riptide-200 
-        to-mint-200 
-        dark:from-riptide-500 
-        dark:to-mint-500
-    `,
-    dark: `
-        group 
-        dark:text-mint-50 
-        text-blacktext
-        dark:hover:text-white 
-        px-6 
-        py-4 
-        max-xl:px-5 
-        max-sm:py-2 
-        max-sm:px-3 
-        text-lg 
-        max-xl:text-base 
-        max-sm:text-sm 
-        dark:bg-zinc-800 
-        bg-white
-        dark:hover:bg-mint-500
-    `,
+const variantClasses: Record<ButtonVariant, string> = {
+  default:
+    "px-5 py-3 text-sm bg-ink text-paper hover:bg-brass-ink dark:bg-brass dark:text-obsidian dark:hover:bg-brass-light border border-transparent",
+  big:
+    "px-6 py-3.5 text-sm sm:text-base bg-ink text-paper hover:bg-brass-ink dark:bg-brass dark:text-obsidian dark:hover:bg-brass-light border border-transparent",
+  dark:
+    "px-5 py-3 text-sm bg-transparent text-ink dark:text-ivory border border-ink/50 dark:border-ivory/40 hover:border-brass-ink dark:hover:border-brass hover:text-brass-ink dark:hover:text-brass",
 };
 
-// Icon classes for each variant
-const iconClasses = {
-    default: "size-5",
-    big: "size-5",
-    dark: "size-5 dark:text-mint-300 text-blacktext group-hover:text-blacktext dark:group-hover:text-white transition-colors",
-};
-
-// Combine base classes with variant-specific classes
-const buttonClasses = `${baseClasses} ${variantClasses[variant]}`;
-
-// Generate aria-label if not provided
-const buttonAriaLabel = ariaLabel || (iconName ? `${text} ${iconName}` : text);
-
-// Determine if it's an external link
-const isExternalLink = isExternal || link.startsWith('http');
-
-// Additional attributes for external links
-const externalAttributes = isExternalLink ? {
-    target: '_blank',
-    rel: 'noopener noreferrer'
-} : {};
-
-// Loading state
-const loadingText = isLoading ? 'Loading...' : text;
-const loadingAriaLabel = isLoading ? `${buttonAriaLabel} - Loading` : buttonAriaLabel;
+const isExternalLink = isExternal || link.startsWith("http");
+const externalAttributes = isExternalLink
+  ? { target: "_blank", rel: "noopener noreferrer" }
+  : {};
 ---
 
-<div
-    class="w-fit h-fit from-transparent via-riptide-300 to-transparent dark:from-transparent dark:via-mint-500 dark:to-transparent  from-40% to-60% animate-rotate-border bg-conic/[from_var(--border-angle)] p-px hover:shadow-lg
-    hover:shadow-mint-500/30 rounded-full"
+<a
+  class:list={[
+    baseClasses,
+    variantClasses[variant],
+    disabled && "opacity-50 pointer-events-none",
+    className,
+  ]}
+  href={disabled ? undefined : link}
+  aria-label={ariaLabel}
+  aria-disabled={disabled ? "true" : undefined}
+  {...externalAttributes}
 >
-    <a 
-        class:list={[buttonClasses, className]} 
-        href={disabled ? '#' : link}
-        aria-label={loadingAriaLabel}
-        role="button"
-        aria-disabled={disabled}
-        aria-busy={isLoading}
-        aria-pressed={isActive}
-        {...externalAttributes}
-    >
-        {iconName && <Icon name={iconName} class={iconClasses[variant]} aria-hidden="true" />}
-        {isLoading && <Icon name="mdi:loading" class="animate-spin" aria-hidden="true" />}
-        {loadingText}
-    </a>
-</div>
+  {iconName && <Icon name={iconName} class="size-4 shrink-0" aria-hidden="true" />}
+  <span>{text}</span>
+</a>

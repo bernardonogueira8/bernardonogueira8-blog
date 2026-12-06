@@ -1,19 +1,29 @@
 ---
 import Layout from "../../../layouts/Layout.astro";
 import Tags from "../../../components/blog/Tags.astro";
-import Heading from "../../../components/ui/Heading.astro";
 
-const pageTitle = "Tags";
-
-
-
+const pageTitle = "Tags | Blog de Bernardo Nogueira";
+const description = "Explore todas as tags e temas abordados nos artigos e projetos de Bernardo Nogueira.";
 ---
 
-<Layout pageTitle={pageTitle} >
-  <section class="py-8">
-    <div class="flex flex-col gap-8 max-w-3xl mx-auto">
-      <Heading text="Tags"  />
-      <Tags variant="vertical" />
+<Layout pageTitle={pageTitle} description={description}>
+  <section class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-10 py-12 sm:py-16 space-y-8">
+    <div class="space-y-4 pb-6 border-b border-ink/12 dark:border-ivory/12">
+      <a
+        href="/blog/"
+        class="inline-flex items-center gap-2 min-h-11 font-sans text-sm font-medium text-ink-muted dark:text-ivory-muted hover:text-brass-ink dark:hover:text-brass transition-colors"
+      >
+        <span aria-hidden="true">←</span>
+        <span>Voltar ao Blog</span>
+      </a>
+      <h1 class="font-serif font-light text-4xl sm:text-5xl text-ink dark:text-ivory tracking-tight">
+        Índice de Tags
+      </h1>
+      <p class="font-sans text-base text-ink-muted dark:text-ivory-muted">
+        Selecione um tema para listar todas as publicações relacionadas.
+      </p>
     </div>
+
+    <Tags variant="default" />
   </section>
 </Layout>

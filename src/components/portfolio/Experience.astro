@@ -1,44 +1,77 @@
 ---
 import ExperienceItem from "./ExperienceItem.astro";
-import Heading from "../ui/Heading.astro";
-import { Icon } from "astro-icon/components";
+import Tools from "./Tools.astro";
+import Hobbies from "./Hobbies.astro";
 import { getExperiences } from "../../lib/experiences";
 
 const experiences = await getExperiences();
 ---
 
-<section class="py-8 px-8 max-md:py-4 mb-4 scroll-m-16" id="experience">
-  <div class="flex flex-col pt-8 max-w-4xl mx-auto">
-    <div class="flex gap-4 items-center justify-center">
-      <Icon class="text-3xl dark:text-white text-blacktext" name="briefcase" />
-      <Heading text="Experiência" textGradient="de Trabalho" level={2} />
-    </div>
+<section
+  id="experience"
+  aria-labelledby="experience-heading"
+  class="scroll-m-16"
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-16 sm:py-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+      <!-- Left 8 cols: Editorial Career & Academic Timeline -->
+      <div class="lg:col-span-8 space-y-8">
+        <div class="flex flex-wrap items-end justify-between gap-4 pb-5 border-b border-ink/12 dark:border-ivory/12">
+          <h2
+            id="experience-heading"
+            class="font-serif font-light text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.1] tracking-[-0.02em] text-ink dark:text-ivory"
+          >
+            Experiência <em class="font-normal italic text-brass-ink dark:text-brass">&amp; Trajetória</em>
+          </h2>
+          <span class="font-mono text-xs tabular-nums text-ink-muted dark:text-ivory-muted">
+            {experiences.length} marcos registrados
+          </span>
+        </div>
 
-    <div class="relative max-md:mt-0 mt-8" aria-label="Professional experience">
-      <ol class="relative mt-10">
-        {
-          experiences.map((experience, index) => (
+        <ol class="relative border-l border-ink/15 dark:border-ivory/15 ml-1.5">
+          {experiences.map((experience, index) => (
             <li>
-              <article
-                role="article"
-                aria-labelledby={`experience-title-${index}`}
-              >
-                <div
-                  class="flex flex-col gap-2 text-zinc-00 dark:text-zinc-300 md:col-span-3"
-                  aria-describedby={`experience-title-${index}`}
-                >
-                  <ExperienceItem
-                    title={experience.title}
-                    company={experience.company}
-                    description={experience.description}
-                    date={experience.period}
-                  />
-                </div>
-              </article>
+              <ExperienceItem
+                id={`experience-title-${index}`}
+                title={experience.title}
+                company={experience.company}
+                description={experience.description}
+                date={experience.period}
+              />
             </li>
-          ))
-        }
-      </ol>
+          ))}
+        </ol>
+      </div>
+
+      <!-- Right 4 cols: Categorized Tech Stack (zero scroll) + Multidisciplinary Interests -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-24 space-y-10">
+        <!-- Categorized Technical Stack -->
+        <div class="space-y-5 pb-8 border-b border-ink/12 dark:border-ivory/12">
+          <div class="flex items-baseline justify-between gap-3">
+            <h2 class="font-serif font-light text-2xl text-ink dark:text-ivory">
+              Competências Técnicas
+            </h2>
+            <a
+              href="/blog/techs/"
+              class="inline-flex items-center min-h-11 font-sans text-xs sm:text-sm font-medium text-brass-ink dark:text-brass hover:underline underline-offset-4"
+            >
+              Índice ↗
+            </a>
+          </div>
+          <p class="font-sans text-xs sm:text-sm text-ink-muted dark:text-ivory-muted leading-relaxed">
+            Selecione qualquer ferramenta para filtrar artigos e projetos associados no blog.
+          </p>
+          <Tools grouped={true} linkEnabled={true} size="xs" />
+        </div>
+
+        <!-- Personal & Multidisciplinary Interests -->
+        <div class="space-y-4">
+          <h2 class="font-serif font-light text-2xl text-ink dark:text-ivory">
+            Além do Código
+          </h2>
+          <Hobbies />
+        </div>
+      </aside>
     </div>
   </div>
 </section>

@@ -1,79 +1,141 @@
 ---
-import { getAllPosts } from "../../lib/posts";
-import Tag from "../ui/Tag.astro";
-import ReadMore from "../ui/ReadMore.astro";
+import { getAllPosts, estimateReadingTime } from "../../lib/posts";
+import type { Post } from "../../lib/supabase";
 import Capsule from "../ui/Capsule.astro";
 import DatePub from "./DatePub.astro";
 
-const allPosts = await getAllPosts();
+interface Props {
+  posts?: Post[];
+}
 
+const { posts: propPosts } = Astro.props as Props;
+const allPosts = propPosts ?? (await getAllPosts());
 const latestPost = allPosts.length > 0 ? allPosts[0] : null;
 
 const tags = latestPost ? [...new Set(latestPost.tags ?? [])] : [];
 const languages = latestPost ? [...new Set(latestPost.languages ?? [])] : [];
-const image = latestPost?.image_url || "/attachments/fetal_health.png";
-const imageAlt = latestPost?.image_alt || latestPost?.title || "Imagem do Post";
-const postUrl = latestPost ? `/blog/posts/${latestPost.slug}` : "/blog";
+const image = latestPost?.image_url || null;
+const imageAlt = latestPost?.image_alt || latestPost?.title || "Capa da publicação";
+const postUrl = latestPost ? `/blog/posts/${latestPost.slug}` : "/blog/";
+const readingTime = latestPost ? estimateReadingTime(latestPost.content) : 1;
 ---
 
-{
-  latestPost && (
-    <div
-      style={{ backgroundImage: `url(${image})` }}
-      class="h-full hover:shadow-[0_20px_50px_rgba(13,188,130,0.2)] flex flex-col overflow-hidden rounded-2xl bg-linear-to-br bg-center bg-cover transition-all ease-in-out duration-200"
-      role="article"
-      aria-labelledby="post-title"
-    >
-      <article class="h-full flex flex-col justify-between max-sm:bg-zinc-900 max-sm:relative sm:bg-linear-to-t from-black/95 from-25% to-transparent max-sm:from-60% p-8 max-md:p-6 max-sm:mp-0 max-sm:p-0">
+{latestPost && (
+  <section
+    id="blogLeadFeature"
+    aria-labelledby="lead-post-title"
+    class="border-b border-ink/12 dark:border-ivory/12"
+  >
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-10 sm:py-12">
+      <article class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Left 7 cols: Clean 16:10 figure frame (zero text over image) -->
         <a
           href={postUrl}
-          class="sm:hidden relative top-0 left-0 w-full h-auto -z-0"
+          tabindex="-1"
           aria-hidden="true"
+          class="group lg:col-span-7 block relative aspect-[16/10] w-full overflow-hidden border border-ink/15 dark:border-ivory/15 bg-paper-surface dark:bg-obsidian-surface"
         >
-          <img
-            src={image}
-            alt={imageAlt}
-            class="w-full h-auto"
-            loading="lazy"
-          />
+          {image ? (
+            <img
+              src={image}
+              alt={imageAlt}
+              loading="eager"
+              width="800"
+              height="500"
+              class="w-full h-full object-cover object-center motion-safe:group-hover:scale-[1.02] transition-transform duration-500 ease-out"
+            />
+          ) : (
+            <div class="w-full h-full flex items-center justify-center relative p-8">
+              <svg
+                class="pointer-events-none absolute inset-0 w-full h-full text-brass-ink/20 dark:text-brass/25"
+                viewBox="0 0 400 250"
+                fill="none"
+                aria-hidden="true"
+              >
+                <line x1="0" y1="125" x2="400" y2="125" stroke="currentColor" stroke-width="0.75" />
+                <line x1="200" y1="0" x2="200" y2="250" stroke="currentColor" stroke-width="0.75" />
+                <circle cx="200" cy="125" r="76" stroke="currentColor" stroke-width="0.85" />
+                <circle cx="200" cy="125" r="52" stroke="currentColor" stroke-width="0.6" stroke-dasharray="3 5" />
+              </svg>
+              <span class="relative font-sans text-xs font-medium uppercase tracking-widest text-brass-ink dark:text-brass">
+                {latestPost.project ? "Estudo de Caso" : "Publicação Recente"}
+              </span>
+            </div>
+          )}
         </a>
-        <div
-          class="w-full flex pb-5 gap-2 flex-wrap justify-end z-10 max-sm:px-6 max-sm:pt-6"
-          role="list"
-          aria-label="Linguagens de programação"
-        >
-          {languages.map((language: unknown) => (
-            <Capsule lang={language?.toString() || ""} />
-          ))}
-        </div>
 
-        <a
-          href={postUrl}
-          class="text-mint-50 gap-3 h-full flex items-end max-sm:px-6 rounded-lg transition-all"
-          aria-label={`Read article: ${latestPost.title}`}
-        >
-          <div class="gap-3 flex flex-col justify-end drop-shadow-[1px_6px_1px_rgba(0,0,0,0.3)]">
-            <DatePub date={latestPost.pub_date} class="text-mint-50" />
-            <h2
-              id="post-title"
-              class="text-4xl max-xl:text-3xl max-sm:text-2xl font-bold"
-            >
-              <span>{latestPost.title}</span>
-            </h2>
-            <ReadMore class="text-mint-50" />
+        <!-- Right 5 cols: Editorial cover dossier -->
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
+            <DatePub date={latestPost.pub_date} class="text-brass-ink dark:text-brass" />
+            <span class="text-ink/25 dark:text-ivory/25" aria-hidden="true">·</span>
+            <span class="font-mono tabular-nums text-ink-muted dark:text-ivory-muted">
+              {readingTime} min de leitura
+            </span>
+            {latestPost.project && (
+              <>
+                <span class="text-ink/25 dark:text-ivory/25" aria-hidden="true">·</span>
+                <span class="font-sans font-medium text-brass-ink dark:text-brass">
+                  Estudo de Caso
+                </span>
+              </>
+            )}
           </div>
-        </a>
 
-        <div
-          class="gap-2 mt-3 justify-start items-center flex flex-row flex-wrap max-sm:px-6 max-sm:pb-6"
-          role="list"
-          aria-label="Article tags"
-        >
-          {tags.map((tag) => (
-            <Tag tag={tag} forceDark="true">{tag}</Tag>
-          ))}
+          <h2
+            id="lead-post-title"
+            class="font-serif font-light text-3xl sm:text-4xl leading-[1.12] tracking-[-0.02em] text-ink dark:text-ivory text-balance"
+          >
+            <a href={postUrl} class="hover:text-brass-ink dark:hover:text-brass transition-colors">
+              {latestPost.title}
+            </a>
+          </h2>
+
+          {latestPost.description && (
+            <p class="font-sans text-sm sm:text-base text-ink-muted dark:text-ivory-muted leading-relaxed line-clamp-4">
+              {latestPost.description}
+            </p>
+          )}
+
+          {(languages.length > 0 || tags.length > 0) && (
+            <div class="flex flex-wrap items-center gap-1.5 pt-1">
+              {languages.slice(0, 4).map((language) => (
+                <Capsule lang={language} size="xs" linkEnabled={true} />
+              ))}
+              {tags.slice(0, 3).map((tag) => (
+                <a
+                  href={`/blog/tags/${encodeURIComponent(tag)}`}
+                  class="inline-flex items-center min-h-11 px-2.5 font-sans text-xs font-medium text-ink-muted dark:text-ivory-muted hover:text-brass-ink dark:hover:text-brass hover:underline underline-offset-4 transition-colors"
+                >
+                  #{tag}
+                </a>
+              ))}
+            </div>
+          )}
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a
+              href={postUrl}
+              class="inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 rounded-md text-sm font-medium bg-ink text-paper hover:bg-brass-ink dark:bg-brass dark:text-obsidian dark:hover:bg-brass-light transition-colors"
+            >
+              <span>Ler artigo completo</span>
+              <span aria-hidden="true">→</span>
+            </a>
+
+            {latestPost.medium_url && (
+              <a
+                href={latestPost.medium_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-1.5 min-h-11 px-4 py-2.5 rounded-md text-sm font-medium border border-ink/50 dark:border-ivory/40 text-ink dark:text-ivory hover:border-brass-ink dark:hover:border-brass hover:text-brass-ink dark:hover:text-brass transition-colors"
+              >
+                <span>Medium</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
         </div>
       </article>
     </div>
-  )
-}
+  </section>
+)}

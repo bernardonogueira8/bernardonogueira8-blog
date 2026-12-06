@@ -1,32 +1,113 @@
 ---
-const { title, url, image, languages, description, size = "xs" } = Astro.props;
-
 import Capsule from "../ui/Capsule.astro";
+
+interface Props {
+  title: string;
+  url: string;
+  image?: {
+    url: string;
+    alt?: string;
+  };
+  languages?: string[];
+  description?: string;
+  date?: string;
+  size?: "xs" | "md";
+}
+
+const {
+  title,
+  url,
+  image,
+  languages = [],
+  description = "",
+  date,
+  size = "xs",
+} = Astro.props as Props;
+
+const formattedDate = date
+  ? (() => {
+      const parsed = new Date(date);
+      if (isNaN(parsed.getTime())) return date;
+      return parsed.toLocaleDateString("pt-BR", {
+        month: "short",
+        year: "numeric",
+      });
+    })()
+  : null;
 ---
 
-<a href={url} class="w-full h-full hover:scale-105  transition-all duration-300 ease-in-out rounded-3xl bg-linear-to-br from-mint-50/50 to-mint-300/10 dark:from-zinc-800 dark:to-mint-800/10">
-  <article class="group h-full  gap-4 p-4  max-md:p-6 flex flex-col justify-start items-center cursor-pointer transition-all duration-200 ease-in-out rounded-3xl bg-transparent backdrop-blur-lg hover:backdrop-blur-none  overflow-hidden  hover:shadow-[0_10px_10px_rgba(0,0,0,0.05)] dark:border-0 dark:hover:shadow-[0_10px_10px_rgba(13,188,130,0.05)] before:absolute before:size-36 before:aspect-square before:rounded-full before:blur-3xl dark:before:blur-3xl dark:before:opacity-20 before:opacity-5   before:transition before:-z-1 before:left-7/12 before:bottom-50 xl:before:-bottom-0 before:bg-[radial-gradient(circle,rgba(71,255,194)_0,rgba(0,255,191)_100%)] dark:before:bg-[radial-gradient(circle,rgba(7,255,173)_0,rgba(1,45,34)_100%)] after:absolute after:size-40 after:aspect-square after:rounded-full dark:after:blur-2xl after:blur-3xl dark:after:opacity-20 after:opacity-10 after:transition after:-z-1 after:-left-10 after:top-1/2 after:bg-[radial-gradient(circle,rgba(0,255,217)_0,rgba(121,249,255,65%)_70%)] dark:after:bg-[radial-gradient(circle,rgba(0,255,218)_0,rgba(2,181,190,65%)_70%)]">
-    <div class="overflow-hidden rounded-xl">
-      <img class="h-auto rounded-xl transition-all duration-300 ease-in-out group-hover:scale-105" src={image.url} alt={image.alt} />
-    </div>
-    <div class="flex flex-col p-2">
-      <div class="flex flex-col gap-3 w-full">
-        <h2 class="text-3xl font-bold text-blacktext dark:text-mint-50">
+<article class="group flex flex-col h-full border border-ink/12 dark:border-ivory/12 bg-paper-surface/35 dark:bg-obsidian-surface/80 rounded-lg overflow-hidden hover:border-brass-ink/50 dark:hover:border-brass/50 transition-colors">
+  <a
+    href={url}
+    tabindex="-1"
+    aria-hidden="true"
+    class="block relative aspect-[16/10] w-full overflow-hidden border-b border-ink/10 dark:border-ivory/10 bg-paper-surface dark:bg-[#100e0c]"
+  >
+    {image?.url ? (
+      <img
+        src={image.url}
+        alt={image.alt || `Visualização do projeto ${title}`}
+        loading="lazy"
+        width="640"
+        height="400"
+        class="w-full h-full object-cover object-center motion-safe:group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+      />
+    ) : (
+      <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center relative">
+        <svg
+          class="pointer-events-none absolute inset-0 w-full h-full text-brass-ink/15 dark:text-brass/20"
+          viewBox="0 0 320 200"
+          fill="none"
+          aria-hidden="true"
+        >
+          <line x1="0" y1="100" x2="320" y2="100" stroke="currentColor" stroke-width="0.75" />
+          <line x1="160" y1="0" x2="160" y2="200" stroke="currentColor" stroke-width="0.75" />
+          <circle cx="160" cy="100" r="56" stroke="currentColor" stroke-width="0.75" />
+        </svg>
+        <span class="relative font-sans text-xs font-medium uppercase tracking-widest text-brass-ink dark:text-brass">
+          Estudo de Caso
+        </span>
+      </div>
+    )}
+  </a>
+
+  <div class="flex flex-col flex-1 justify-between p-5 sm:p-6 gap-4">
+    <div class="space-y-3">
+      <h3 class="font-serif text-xl sm:text-2xl font-normal leading-snug text-ink dark:text-ivory group-hover:text-brass-ink dark:group-hover:text-brass transition-colors">
+        <a href={url} class="hover:underline underline-offset-4">
           {title}
-        </h2>
+        </a>
+      </h3>
 
-        <div class="flex flex-wrap gap-3">
-          {
-            languages.map((language: string) => (
-              <Capsule size={size} linkEnabled={false} lang={language} />
-            ))
-          }
-        </div>
+      {formattedDate && (
+        <p class="font-mono text-xs tabular-nums text-brass-ink dark:text-brass">
+          {formattedDate}
+        </p>
+      )}
 
-        <p class="text-lg max-xl:text-base w-full max-md:max-w-[85%] my-2 leading-6 font-medium text-blacktext dark:text-gray-200">
+      {description && (
+        <p class="font-sans text-sm text-ink-muted dark:text-ivory-muted leading-relaxed line-clamp-3">
           {description}
         </p>
-      </div>
+      )}
     </div>
-  </article>
-</a>
+
+    <div class="pt-3 border-t border-ink/10 dark:border-ivory/10 flex flex-col gap-2">
+      {languages.length > 0 && (
+        <div class="flex flex-wrap gap-1.5" aria-label="Tecnologias utilizadas">
+          {languages.slice(0, 4).map((language: string) => (
+            <Capsule size={size} linkEnabled={false} lang={language} />
+          ))}
+        </div>
+      )}
+
+      <a
+        href={url}
+        class="inline-flex items-center gap-1.5 min-h-11 font-sans text-xs sm:text-sm font-medium text-brass-ink dark:text-brass hover:underline underline-offset-4 w-fit"
+      >
+        <span>Ler estudo de caso</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</article>

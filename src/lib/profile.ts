@@ -5,7 +5,7 @@ export const defaultProfile: Profile = {
   profile_name: 'Bernardo Nogueira',
   profile_title: 'Data Scientist',
   headline: 'Data Scientist & Math Teacher apaixonado por tecnologia, educação e ciência.',
-  bio_summary: 'Pós em Ciência de Dados Aplicada à Saúde e Matemática Financeira e Estatística, Meu conjunto de habilidades inclui Python, SQL, Visualização de Dados com Power BI e tecnologias como Large Language Models(LLMs).',
+  bio_summary: 'Pós-graduado em Ciência de Dados Aplicada à Saúde e em Matemática Financeira e Estatística. Atuo com Python, SQL, Power BI, visualização de dados e aplicações com Large Language Models (LLMs).',
   available_for_work: true,
   profile_image: '/profile.png',
   profile_image_light: '/profile-light.png',

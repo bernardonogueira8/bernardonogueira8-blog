@@ -1,26 +1,27 @@
 ---
-import { Icon } from "astro-icon/components"
+import { Icon } from "astro-icon/components";
 
 interface Props {
-    iconName: string;
-    link: string;
-    label?: string;
+  iconName: string;
+  link: string;
+  label?: string;
 }
 
-const { iconName, link, label = `Link to ${iconName}` } = Astro.props;
+const { iconName, link, label = `Visitar ${iconName}` } = Astro.props;
 
-// Validate required props
 if (!iconName || !link) {
-    throw new Error('O componente social requer os adereços iconName e link');
+  throw new Error("O componente Social requer iconName e link");
 }
+
+const isMail = link.startsWith("mailto:");
 ---
 
-<a 
-    class="hover:text-mint-300 hover:scale-150 transition-all" 
-    target="_blank" 
-    href={link}
-    rel="noopener noreferrer"
-    aria-label={label}
+<a
+  class="inline-flex items-center justify-center min-h-11 min-w-11 rounded text-ink/75 dark:text-ivory/75 hover:text-brass-ink dark:hover:text-brass transition-colors"
+  href={link}
+  target={isMail ? undefined : "_blank"}
+  rel={isMail ? undefined : "noopener noreferrer"}
+  aria-label={label}
 >
-    <Icon name={iconName} aria-hidden="true" />
+  <Icon name={iconName} class="size-5" aria-hidden="true" />
 </a>

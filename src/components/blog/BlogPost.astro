@@ -1,54 +1,112 @@
 ---
-const { title, url, date, image, tags = [], languages = [], mediumUrl = null } = Astro.props;
-
-import Tag from "../ui/Tag.astro";
-import ReadMore from "../ui/ReadMore.astro"; // Manter o nome do componente, mas o texto interno seria "Ler Mais"
-import DatePub from "./DatePub.astro"; // Manter o nome do componente, mas o texto interno seria traduzido
+import DatePub from "./DatePub.astro";
 import Capsule from "../ui/Capsule.astro";
 
+interface Props {
+  title: string;
+  url: string;
+  date: string;
+  description?: string;
+  image?: {
+    url: string;
+    alt?: string;
+  };
+  tags?: string[];
+  languages?: string[];
+  mediumUrl?: string | null;
+  isProject?: boolean;
+  readingTime?: number;
+  headingLevel?: "h2" | "h3";
+}
+
+const {
+  title,
+  url,
+  date,
+  description = "",
+  image,
+  tags = [],
+  languages = [],
+  mediumUrl = null,
+  isProject = false,
+  readingTime = 1,
+  headingLevel = "h3",
+} = Astro.props as Props;
+
+const HeadingTag = headingLevel;
 ---
 
-<article class="bg-white dark:bg-zinc-900/25 dark:border dark:border-zinc-800 dark:hover:border-amber-300 hover:backdrop-blur-none backdrop-blur-lg shadow-sm overflow-auto hover:shadow-[5px_5px_rgba(146,80,0,0.4),10px_10px_rgba(146,80,0,0.3),15px_15px_rgba(146,80,0,0.2),20px_20px_rgba(146,80,0,0.1),25px_25px_rgba(146,80,0,0.05)] p-8 max-md:p-6 w-full flex justify-between items-center bg-linear-to-r hover:from-amber-200 hover:to-yellow-200 dark:hover:from-orange-500 dark:hover:to-yellow-500 transition-all hover:scale-105 duration-200 ease-in-out gap-8 max-md:gap-4 rounded-3xl max-md:flex-col-reverse">
-    <div class="flex flex-col flex-1">
-        <div class="flex flex-col gap-4 w-full">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-                <DatePub date={date} />
-                {
-                  mediumUrl && (
-                    <a
-                      href={mediumUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-neutral-100 hover:bg-neutral-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-neutral-700 dark:text-neutral-300 transition-colors shadow-2xs"
-                      title="Ver também no Medium"
-                      onclick="event.stopPropagation();"
-                    >
-                      <svg class="size-3 fill-current shrink-0" viewBox="0 0 24 24">
-                        <path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/>
-                      </svg>
-                      <span>Medium ↗</span>
-                    </a>
-                  )
-                }
-            </div>
-            <a href={url} class="group">
-                <h2 class="dark:text-orange-50 text-blacktext text-3xl font-bold text-pretty group-hover:text-[#0071e3] transition-colors">{title}</h2>
-            </a>
-            <a href={url}>
-                <ReadMore />
-            </a>
-        </div>
-        <div class="gap-3 mt-3 flex flex-col">
-            <div class="flex gap-2 flex-wrap">
-                
-                {languages.length > 0 && languages.map((language: string) => <Capsule lang={language} />)} 
-            </div>
-            <div class="gap-2 flex flex-wrap justify-start items-center">
-                {tags.length > 0 && tags.map((tag: string) => <Tag tag={tag}>{tag}</Tag>)}
-            </div>
-        </div>
-    </div>
-    {image?.url && (
-        <a href={url} style={{ backgroundImage: `url(${image.url})` }} class="shrink-0 rounded-2xl bg-center bg-cover aspect-video max-md:aspect-video w-2/6 max-md:w-full" />
+<article class="group py-7 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-start transition-colors">
+  <!-- Left 2 cols: Tabular Date, Reading Time & Classification -->
+  <div class="md:col-span-2 flex flex-row md:flex-col flex-wrap items-baseline md:items-start gap-x-3 gap-y-1.5 pt-1">
+    <DatePub date={date} class="text-brass-ink dark:text-brass" />
+    <span class="font-mono text-xs tabular-nums text-ink-muted dark:text-ivory-muted">
+      {readingTime} min
+    </span>
+    <span class="font-sans text-xs font-medium text-ink-muted dark:text-ivory-muted">
+      {isProject ? "Projeto" : "Artigo"}
+    </span>
+  </div>
+
+  <!-- Middle cols: Serif Title, Description, Techs/Tags & Medium Link -->
+  <div class:list={["space-y-3", image?.url ? "md:col-span-7" : "md:col-span-10"]}>
+    <HeadingTag class="font-serif font-normal text-2xl sm:text-[1.75rem] leading-snug tracking-[-0.01em] text-ink dark:text-ivory group-hover:text-brass-ink dark:group-hover:text-brass transition-colors text-balance">
+      <a href={url} class="hover:underline underline-offset-4">
+        {title}
+      </a>
+    </HeadingTag>
+
+    {description && (
+      <p class="font-sans text-sm sm:text-[0.9375rem] text-ink-muted dark:text-ivory-muted leading-relaxed line-clamp-2 max-w-[65ch]">
+        {description}
+      </p>
     )}
+
+    <div class="flex flex-wrap items-center gap-2 pt-1">
+      {languages.slice(0, 4).map((language) => (
+        <Capsule lang={language} size="xs" linkEnabled={false} />
+      ))}
+
+      {tags.slice(0, 3).map((tag) => (
+        <a
+          href={`/blog/tags/${encodeURIComponent(tag)}`}
+          class="inline-flex items-center min-h-11 px-2 font-sans text-xs font-medium text-ink-muted dark:text-ivory-muted hover:text-brass-ink dark:hover:text-brass hover:underline underline-offset-4 transition-colors"
+        >
+          #{tag}
+        </a>
+      ))}
+
+      {mediumUrl && (
+        <a
+          href={mediumUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 min-h-11 px-2.5 font-sans text-xs font-medium text-brass-ink dark:text-brass hover:underline underline-offset-4 transition-colors"
+          title="Ler versão publicada no Medium"
+        >
+          <span>Medium</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      )}
+    </div>
+  </div>
+
+  <!-- Right 3 cols: Discreet 16:10 editorial thumbnail (if image exists) -->
+  {image?.url && (
+    <a
+      href={url}
+      tabindex="-1"
+      aria-hidden="true"
+      class="md:col-span-3 block aspect-[16/10] w-full overflow-hidden border border-ink/12 dark:border-ivory/12 bg-paper-surface dark:bg-obsidian-surface"
+    >
+      <img
+        src={image.url}
+        alt={image.alt || title}
+        loading="lazy"
+        width="320"
+        height="200"
+        class="w-full h-full object-cover object-center motion-safe:group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+      />
+    </a>
+  )}
 </article>

@@ -7,33 +7,66 @@ interface Props {
   linkEnabled?: boolean;
   size?: "xs" | "md";
   tools?: string[];
+  grouped?: boolean;
 }
 
-const { variant = "default", linkEnabled = false, size = "md", tools: propTools } = Astro.props as Props;
+const {
+  variant = "default",
+  linkEnabled = true,
+  size = "xs",
+  tools: propTools,
+  grouped = false,
+} = Astro.props as Props;
 
-let allTools: string[] = [];
-if (propTools && propTools.length > 0) {
-  allTools = propTools;
-} else {
-  const stack = await getTechStack(true);
-  allTools = stack.map((t) => t.key);
+const stack = propTools && propTools.length > 0 ? [] : await getTechStack(true);
+
+const flatTools =
+  propTools && propTools.length > 0 ? propTools : stack.map((t) => t.key);
+
+// Group into clean domains when grouped={true}
+const groupedMap = new Map<string, string[]>();
+if (grouped && stack.length > 0) {
+  for (const item of stack) {
+    const rawCat = (item.category || "Ferramentas").toLowerCase();
+    let label = "Web & Fluxo";
+    if (rawCat.includes("bi") || rawCat.includes("banco") || rawCat.includes("visualiza")) {
+      label = "Dados, BI & Banco de Dados";
+    } else if (rawCat.includes("ciência") || rawCat.includes("ml") || rawCat.includes("linguag")) {
+      label = "Python & Ciência de Dados";
+    }
+    const list = groupedMap.get(label) || [];
+    list.push(item.key);
+    groupedMap.set(label, list);
+  }
 }
 
-type ToolVariant = "default" | "center";
-
-// Base classes that are common to all variants
-const baseClasses = "flex flex-wrap gap-2 sm:gap-2.5 md:gap-3 items-center content-start";
-
-// Variant-specific classes
-const variantClasses: Record<ToolVariant, string> = {
-  default: "cursor-default",
-  center: "justify-center cursor-default",
-};
-
-// Combine base classes with variant-specific classes
-const classes = `${baseClasses} ${variantClasses[variant as ToolVariant]}`;
+const groups = Array.from(groupedMap.entries());
 ---
 
-<div class={classes}>
-  {allTools.map((tool) => <Capsule lang={tool} linkEnabled={linkEnabled} size={size} />)}
-</div>
+{grouped && groups.length > 0 ? (
+  <div class="space-y-5">
+    {groups.map(([category, keys]) => (
+      <div class="space-y-2">
+        <h3 class="font-sans text-xs font-medium tracking-wider uppercase text-ink-muted dark:text-ivory-muted">
+          {category}
+        </h3>
+        <div class="flex flex-wrap gap-2">
+          {keys.map((tool) => (
+            <Capsule lang={tool} linkEnabled={linkEnabled} size={size} />
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+) : (
+  <div
+    class:list={[
+      "flex flex-wrap gap-2 items-center content-start",
+      variant === "center" && "justify-center",
+    ]}
+  >
+    {flatTools.map((tool) => (
+      <Capsule lang={tool} linkEnabled={linkEnabled} size={size} />
+    ))}
+  </div>
+)}

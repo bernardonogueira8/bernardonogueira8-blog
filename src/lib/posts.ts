@@ -78,3 +78,13 @@ export async function getPostsByLanguage(lang: string): Promise<Post[]> {
   const posts = await getAllPosts();
   return posts.filter(p => (p.languages || []).some(l => l.toLowerCase() === lang.toLowerCase()));
 }
+
+export function estimateReadingTime(content?: string | null): number {
+  if (!content) return 1;
+  const plainText = content
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/[#>*_`~\[\]()]/g, " ")
+    .trim();
+  const words = plainText ? plainText.split(/\s+/).length : 0;
+  return Math.max(1, Math.round(words / 200));
+}

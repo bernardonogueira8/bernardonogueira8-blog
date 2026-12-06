@@ -2,116 +2,132 @@
 import "../styles/global.css";
 import Header from "../components/layout/Header.astro";
 import Footer from "../components/layout/Footer.astro";
-import  SpeedInsights  from "@vercel/speed-insights/astro"
+import SpeedInsights from "@vercel/speed-insights/astro";
+
 const {
-  pageTitle = "Bernardonogueira8",
-  description = "Data Scientist & Math Teacher",
+  pageTitle = "Bernardo Nogueira",
+  description = "Hub técnico vivo de Ciência de Dados, Saúde Pública, Educação Matemática e acervo acadêmico de Bernardo Nogueira.",
   ogimage = {
-    url: "/images/portfolio.png",
-    alt: "Default image",
+    url: "/portfolio.png",
+    alt: "Portfólio e hub técnico de Bernardo Nogueira",
   },
 } = Astro.props;
 
-const siteUrl = new URL(Astro.url).origin;
+const siteOrigin = Astro.site ? Astro.site.toString().replace(/\/$/, "") : new URL(Astro.url).origin;
+const cleanPathname = Astro.url.pathname.startsWith("/") ? Astro.url.pathname : `/${Astro.url.pathname}`;
+const canonicalUrl = `${siteOrigin}${cleanPathname === "/" ? "" : cleanPathname}`;
+const resolvedOgImage = ogimage.url?.startsWith("http")
+  ? ogimage.url
+  : `${siteOrigin}${ogimage.url?.startsWith("/") ? ogimage.url : `/${ogimage.url || "portfolio.png"}`}`;
+
 const SEO = {
-  sitename: "Bernardonogueira8",
-  url: siteUrl,
+  sitename: "Bernardo Nogueira",
+  url: canonicalUrl,
   locale: "pt_BR",
-  author: "Bernardonogueira8",
+  author: "Bernardo Nogueira",
   twitter: "@bernardonogueira8",
 };
-
-
-const twitterimage = `${siteUrl}${ogimage.url}`;
 ---
 
-<html
-  lang="pt_BR"
-  class="dark:bg-[#0E0E11] bg-mint-50/5 font-montserrat scroll-smooth"
->
+<!doctype html>
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{pageTitle}</title>
+
+    <!-- Early theme bootstrap to prevent FOWT while preserving prefers-color-scheme -->
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var isDark = saved ? saved === "dark" : prefersDark;
+          document.documentElement.classList.toggle("dark", isDark);
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Editorial typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
     <!-- Favicon for different platforms -->
     <link rel="icon" href="/favicon-32x32.png" sizes="32x32" />
     <link rel="icon" href="/favicon-16x16.png" sizes="16x16" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="icon" href="/android-chrome-192x192.png" sizes="192x192" />
     <link rel="icon" href="/android-chrome-512x512.png" sizes="512x512" />
-
-    <!-- Web manifest -->
     <link rel="manifest" href="/site.webmanifest" />
 
-    <script type="text/javascript">
-          function googleTranslateElementInit() {
-            new google.translate.TranslateElement(
-              {
-                pageLanguage: 'pt',
-                // Vamos limitar os idiomas aqui mesmo!
-                includedLanguages: 'pt,en,es,fr,de', 
-                layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL,
-                autoDisplay: false
-              }, 
-              'google_translate_element'
-            );
-          }
-        </script>
-        <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-
-<script>
- function googleTranslateElementInit() {
- new google.translate.TranslateElement({
- pageLanguage: 'en',
- autoDisplay: 'true',
- includedLanguages:'hi,en,bn,ar,ja,iw', // <- remove this line to show all language
- layout: google.translate.TranslateElement.InlineLayout.HORIZONTAL
- }, 'google_translate_element');
- }
-</script>
+    <!-- Google Translate (single canonical initializer for PT-BR -> international languages) -->
+    <script is:inline>
+      function googleTranslateElementInit() {
+        if (window.google && window.google.translate) {
+          new window.google.translate.TranslateElement(
+            {
+              pageLanguage: "pt",
+              includedLanguages: "pt,en,es,fr,de",
+              layout: window.google.translate.TranslateElement.InlineLayout.HORIZONTAL,
+              autoDisplay: false,
+            },
+            "google_translate_element"
+          );
+        }
+      }
+    </script>
+    <script
+      async
+      defer
+      src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+    ></script>
 
     <meta name="description" content={description} />
     <meta name="author" content={SEO.author} />
     <meta name="robots" content="index, follow" />
-    <link rel="canonical" href={`${Astro.site}${Astro.url.pathname}`}>
-    <!-- Open Graph / Facebook -->
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph -->
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={ogimage.url} />
+    <meta property="og:image" content={resolvedOgImage} />
     <meta property="og:image:alt" content={ogimage.alt} />
     <meta property="og:url" content={SEO.url} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SEO.sitename} />
     <meta property="og:locale" content={SEO.locale} />
-    
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={twitterimage} />
+    <meta name="twitter:image" content={resolvedOgImage} />
     <meta name="twitter:image:alt" content={ogimage.alt} />
     <meta name="twitter:site" content={SEO.twitter} />
-  
-    <meta name="theme-color" content="#110e0eff"/>
 
-    <!-- Sitemap -->
+    <meta name="theme-color" content="#0b0a09" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    
+
+    <slot name="head" />
   </head>
-  <body class="overflow-x-hidden">
-    <SpeedInsights/>
-    <div class="blur-circle"></div>
-    <div
-      style="  background:linear-gradient(45deg, rgba(250, 96, 96, 0) 10.79%, rgba(250, 96, 96, 0.03) 40.92%, rgba(250, 96, 96, 0) 90.35%)"
-      class="fixed top-0 left-0 w-full h-full pointer-events-none -z-1"
+  <body class="overflow-x-clip bg-paper text-ink dark:bg-obsidian dark:text-ivory antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded focus:bg-obsidian focus:text-ivory dark:focus:bg-brass dark:focus:text-obsidian focus:text-sm focus:font-medium"
     >
-    </div>
+      Pular para o conteúdo
+    </a>
+
+    <SpeedInsights />
     <Header />
 
-    <div class="min-h-[85vh] ">
+    <main id="main-content" class="min-h-[85vh]">
       <slot />
-    </div>
+    </main>
 
     <Footer />
     <script>

@@ -1,25 +1,39 @@
 ---
 import { getProfile } from "../../lib/profile";
-import Hobbie from "./Hobbie.astro";
 
 const profile = await getProfile();
-const hobbies = profile.hobbies && profile.hobbies.length > 0
-  ? profile.hobbies
-  : ["Ciência de Dados", "Matemática", "Gastronomia"];
+const rawHobbies =
+  profile.hobbies && profile.hobbies.length > 0
+    ? profile.hobbies
+    : ["Educação Matemática", "Gastronomia", "Boardgames", "Impressão 3D"];
+
+// Ensure "Ciência de Dados" isn't misfiled as a non-coding hobby when paired with "Além do Código"
+const filteredHobbies = rawHobbies.filter(
+  (h) => h.trim().toLowerCase() !== "ciência de dados"
+);
+const hobbies =
+  filteredHobbies.length > 0
+    ? filteredHobbies
+    : ["Educação Matemática", "Gastronomia", "Boardgames"];
 
 interface Props {
   variant?: "default" | "vertical";
 }
 
-const variants = {
-  default: "flex flex-wrap items-center justify-start gap-2 sm:gap-2.5",
-  vertical: "flex flex-col items-start justify-start gap-2",
-} as const;
-
 const { variant = "default" } = Astro.props as Props;
-const classes = variants[variant];
 ---
 
-<div id="tags" class={classes}>
-  {hobbies.map((hobby) => <Hobbie tag={hobby} />)}
-</div>
+<ul
+  id="hobbies-list"
+  class:list={[
+    variant === "vertical"
+      ? "flex flex-col items-start gap-2"
+      : "flex flex-wrap items-center gap-2",
+  ]}
+>
+  {hobbies.map((hobby) => (
+    <li class="font-sans text-xs sm:text-sm px-3 py-1 rounded-md border border-ink/15 dark:border-ivory/15 bg-paper-surface/60 dark:bg-obsidian-surface text-ink dark:text-ivory/90">
+      {hobby}
+    </li>
+  ))}
+</ul>

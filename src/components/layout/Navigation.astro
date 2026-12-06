@@ -5,103 +5,94 @@ import { getProfile } from "../../lib/profile";
 const profile = await getProfile();
 const github = profile.github_url || "https://github.com/bernardonogueira8";
 const linkedin = profile.linkedin_url || "https://www.linkedin.com/in/bernardonogueira8";
-const githubIconName = "github";
-const linkedinIconName = "linkedin";
-
-const { items = [] }: { items: (keyof typeof menu)[] } = Astro.props as {
-  items: (keyof typeof menu)[];
-};
 
 const menu = {
-  about: { name: "Sobre mim", path: "/about-me" },
-  certificates: { name: "Certificados", path: "/certificados" },
-  blog: {
-    name: "Blog",
-    path: "/blog/",
-    dropdown: [{ name: "Todos os Posts", path: "/blog/posts/" }],
-  },
   home: { name: "Início", path: "/#home" },
-  experience: { name: "Experiências", path: "/#experience" },
   projects: { name: "Projetos", path: "/#projects" },
-};
-
-// Common base classes
-const baseClasses = {
-  nav: "nav-links flex w-full justify-center gap-6 max-md:gap-3 max-md:py-6",
-  link: "px-2 py-2 transition-all hover:text-mint-300 max-md:mx-auto max-md:w-full max-md:px-6 max-md:py-2 ",
-  socialContainer: "flex items-center justify-center gap-5 md:hidden",
-  dropdown: "relative group flex items-center",
-  dropdownMenu:
-    "absolute left-0 top-full hidden group-hover:block bg-white dark:bg-zinc-800 shadow-lg rounded-md py-2 min-w-[200px] z-50",
-  dropdownItem:
-    "block px-4 py-2 text-sm hover:bg-mint-100 dark:hover:bg-zinc-700 transition-colors",
+  certificates: { name: "Certificados", path: "/certificados" },
+  blog: { name: "Blog", path: "/blog/" },
+  about: { name: "Sobre", path: "/about-me" },
+  experience: { name: "Experiências", path: "/#experience" },
 } as const;
+
+type MenuKey = keyof typeof menu;
+
+interface Props {
+  items: MenuKey[];
+}
+
+const { items = [] } = Astro.props as Props;
+const currentPath = Astro.url.pathname;
 ---
 
 <script>
   document.addEventListener("DOMContentLoaded", () => {
+    const navEl = document.getElementById("mobile-menu");
+    if (!navEl) return;
+
+    const navLinks = Array.from(navEl.querySelectorAll<HTMLAnchorElement>("a[data-path]"));
     const isHome = window.location.pathname === "/";
 
-    // Classes for link states
-    const linkClasses = {
-      active: [
-        "text-mint-500",
-        "dark:text-mint-400",
-        "font-bold",
-        "[text-shadow:1px_1px_10px_]",
-      ],
-      inactive: ["dark:text-zinc-300", "text-blacktext"],
-    };
+    const activeClasses = ["text-brass-ink", "dark:text-brass", "font-medium"];
+    const inactiveClasses = ["text-ink/80", "dark:text-ivory/80", "font-normal"];
 
-    function toggleLinkClasses(link: Element, isActive: boolean) {
+    function setActive(link: HTMLAnchorElement, isActive: boolean) {
       if (isActive) {
-        link.classList.add(...linkClasses.active);
-        link.classList.remove(...linkClasses.inactive);
+        link.classList.add(...activeClasses);
+        link.classList.remove(...inactiveClasses);
         link.setAttribute("aria-current", "page");
       } else {
-        link.classList.remove(...linkClasses.active);
-        link.classList.add(...linkClasses.inactive);
+        link.classList.remove(...activeClasses);
+        link.classList.add(...inactiveClasses);
         link.removeAttribute("aria-current");
       }
     }
 
     function updateActiveLink() {
-      const currentPath = window.location.pathname;
-      const currentHash = window.location.hash
-        ? `#${window.location.hash.substring(1)}`
-        : "";
+      const pathNow = window.location.pathname;
+      const hashNow = window.location.hash;
 
-      document.querySelectorAll("nav a").forEach((link) => {
-        const path = link.getAttribute("data-path");
-        toggleLinkClasses(link, path === currentPath || path === currentHash);
+      navLinks.forEach((link) => {
+        const target = link.getAttribute("data-path") || "";
+        let active = false;
+
+        if (pathNow === "/") {
+          if (!hashNow || hashNow === "#home") {
+            active = target === "/#home";
+          } else {
+            active = target === `/${hashNow}`;
+          }
+        } else if (target === "/blog/") {
+          active = pathNow.startsWith("/blog");
+        } else {
+          active = pathNow === target || pathNow === `${target}/`;
+        }
+
+        setActive(link, active);
       });
     }
 
     function setupScrollSpy() {
       if (!isHome) return;
+      const sections = document.querySelectorAll("main section[id]");
+      if (!sections.length) return;
 
-      const sections = document.querySelectorAll("section[id]");
-      const navLinks = document.querySelectorAll("nav a");
-
-      const observerOptions = {
-        root: null,
-        rootMargin: "-50% 0px",
-        threshold: 0,
-      };
-
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const sectionId = entry.target.getAttribute("id");
-            if (sectionId) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute("id");
+              if (!id) return;
+              const matchTarget = id === "projects" ? "/#projects" : id === "home" ? "/#home" : null;
+              if (!matchTarget) return;
               navLinks.forEach((link) => {
-                const path = link.getAttribute("data-path");
-                toggleLinkClasses(link, path === `/#${sectionId}`);
+                setActive(link, link.getAttribute("data-path") === matchTarget);
               });
             }
-          }
-        });
-      }, observerOptions);
+          });
+        },
+        { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
+      );
 
       sections.forEach((section) => observer.observe(section));
     }
@@ -112,49 +103,31 @@ const baseClasses = {
   });
 </script>
 
-<nav class={baseClasses.nav} role="navigation" aria-label="Main Navigation">
+<nav
+  id="mobile-menu"
+  class="nav-links items-center justify-center gap-1 md:gap-6 text-sm"
+  aria-label="Navegação principal"
+>
   {
-    items.map((key: string) => {
-      const item = menu[key as keyof typeof menu];
+    items.map((key) => {
+      const item = menu[key];
       if (!item) return null;
-
-      if ("dropdown" in item) {
-        return (
-          <div class={baseClasses.dropdown}>
-            <a
-              href={item.path}
-              class={baseClasses.link}
-              data-path={item.path}
-              aria-label={item.name}
-              aria-current={
-                item.path === Astro.url.pathname ? "page" : undefined
-              }
-            >
-              {item.name}
-            </a>
-            <div class={baseClasses.dropdownMenu}>
-              {item.dropdown.map((dropdownItem) => (
-                <a
-                  href={dropdownItem.path}
-                  class={baseClasses.dropdownItem}
-                  data-path={dropdownItem.path}
-                  aria-label={dropdownItem.name}
-                >
-                  {dropdownItem.name}
-                </a>
-              ))}
-            </div>
-          </div>
-        );
-      }
+      const isInitialActive =
+        (currentPath === "/" && item.path === "/#home") ||
+        (item.path === "/blog/" && currentPath.startsWith("/blog")) ||
+        currentPath === item.path;
 
       return (
         <a
           href={item.path}
-          class={baseClasses.link}
           data-path={item.path}
-          aria-label={item.name}
-          aria-current={item.path === Astro.url.pathname ? "page" : undefined}
+          aria-current={isInitialActive ? "page" : undefined}
+          class:list={[
+            "inline-flex items-center min-h-11 px-2 py-2 max-md:w-full max-md:border-b max-md:border-ink/10 dark:max-md:border-ivory/10 transition-colors hover:text-brass-ink dark:hover:text-brass",
+            isInitialActive
+              ? "text-brass-ink dark:text-brass font-medium"
+              : "text-ink/80 dark:text-ivory/80 font-normal",
+          ]}
         >
           {item.name}
         </a>
@@ -163,11 +136,11 @@ const baseClasses = {
   }
 
   <div
-    class={baseClasses.socialContainer}
+    class="flex items-center justify-start gap-4 pt-3 md:hidden"
     role="group"
-    aria-label="Social Media Links"
+    aria-label="Redes profissionais"
   >
-    <Social link={github} iconName={githubIconName} />
-    <Social link={linkedin} iconName={linkedinIconName} />
+    <Social link={github} iconName="github" label="Visitar perfil no GitHub" />
+    <Social link={linkedin} iconName="linkedin" label="Visitar perfil no LinkedIn" />
   </div>
 </nav>

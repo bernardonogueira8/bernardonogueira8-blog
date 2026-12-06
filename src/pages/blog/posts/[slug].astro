@@ -1,6 +1,6 @@
 ---
 import MarkdownPostLayout from "../../../layouts/MarkdownPostLayout.astro";
-import { getPostBySlug, getAllPosts } from "../../../lib/posts";
+import { getPostBySlug, getAllPosts, estimateReadingTime } from "../../../lib/posts";
 import { marked } from "marked";
 
 const { slug } = Astro.params;
@@ -14,7 +14,10 @@ let post = await getPostBySlug(slug);
 // Backward-compatibility lookup for older filenames or variations
 if (!post) {
   const allPosts = await getAllPosts();
-  const normalizedSlug = decodeURIComponent(slug).toLowerCase();
+  let normalizedSlug = slug.toLowerCase();
+  try {
+    normalizedSlug = decodeURIComponent(slug).toLowerCase();
+  } catch {}
   
   post = allPosts.find((p) => {
     return (
@@ -42,6 +45,7 @@ const frontmatter = {
   image: post.image_url ? { url: post.image_url, alt: post.image_alt || post.title } : undefined,
   project: post.project,
   mediumUrl: post.medium_url || null,
+  readingTime: estimateReadingTime(post.content),
 };
 ---
 

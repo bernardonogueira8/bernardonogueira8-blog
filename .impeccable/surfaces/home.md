@@ -1,0 +1,14 @@
+# Surface Brief — Homepage (`src/pages/index.astro`)
+
+- **Scope:** `src/pages/index.astro` and shared public homepage components (`Layout.astro`, `Header.astro`, `Navigation.astro`, `Footer.astro`, `HeroIndex.astro`, `Experience.astro`, `ExperienceItem.astro`, `ListProjects.astro`, `Project.astro`, `Tools.astro`, `Hobbies.astro`, `Contact.astro`, `LanguageSwitcher.astro`, `ThemeIcon.astro`, `ThemeProfileImage.astro`, `Capsule.astro`, `Heading.astro`, `Button.astro`, `global.css`, `menu.js`).
+- **Visitor Mode:** Persuade (dual primary audiences with equal weight: Data/BI recruiters and academic/educational evaluators).
+- **Approved Comp:** `.impeccable/mocks/home-comp-c.jpg` (Comp C — Placa Editorial + Índice Tabular).
+
+## Direction contract
+
+- **THESIS:** Bernardo Nogueira's living technical hub proves applied Data Science/BI mastery and verifiable academic rigor simultaneously in the first viewport—refusing the generic developer bento-card template with neon glows and self-referential screenshots.
+- **OWN-WORLD:** Inherited editorial archival system from `/about-me` and `/certificados`: deep warm obsidian (`#0b0a09`) and warm archival paper (`#f7f5f0`) grounds, hairline `1px` dividers (`rgba(245,237,224,0.14)` / `rgba(24,23,21,0.14)`), brushed brass-gold (`#d6ad6e` dark / `#8a6121` light, WCAG AA ≥ 4.5:1), `Cormorant Garamond` light display serif, `Instrument Sans` UI/body, and `JetBrains Mono` strictly for tabular dates, workload hours, and indices.
+- **STORY:** Within five seconds, a Data/BI recruiter sees real institutional impact (IFBA, SESAB/FESFSUS) and applied analytics/ML projects, while an academic evaluator sees certified workload hours, Lattes credentials, and math education; both can jump directly to projects, `/certificados`, `/blog`, or copy/send email contact without friction.
+- **FIRST VIEWPORT:** Slim single-row hairline sticky header (`BN · Bernardo Nogueira`, 5 links, language + theme toggles visible on mobile & desktop). Below, an asymmetric ~44/56 split framed by `1px` hairlines: left holds Bernardo's real theme-aware portrait plate layered with crisp geometric brass coordinate/geodesic SVG linework and a quiet bottom caption strip (`Salvador, BA · Ciência de Dados · Educação Matemática · Gastronomia`); right opens with the monumental serif thesis, supporting positioning copy, 3-action bar (`Fale Comigo`, `Acervo Lattes · <hours>h ↗`, `Ler Blog →`), and a 4-row tabular `Em Destaque` index covering career, featured project, and Lattes archive.
+- **FORM:** Approved Comp C (Placa Editorial + Índice Tabular), seed: none (pinned) — "Adotar o sistema editorial de /about-me e /certificados (serifa + mono + dourado contido) em todo o site, incluindo Home, Blog e Contato" + "Aprovar Comp C — Placa Editorial + Índice Tabular".
+- **FINISH:** unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.

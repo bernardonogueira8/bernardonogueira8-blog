@@ -1,0 +1,20 @@
+{
+  "note": "Provenance manifest for pre-existing shipping rasters referenced by the Homepage (impeccable embed-prompt CLI unavailable due to local TLS SEC_E_UNTRUSTED_ROOT error).",
+  "assets": [
+    {
+      "path": "public/profile-light.png",
+      "origin": "pre-existing user-supplied portrait photograph (light theme)",
+      "usedIn": ["src/components/portfolio/HeroIndex.astro", "src/components/ui/ThemeProfileImage.astro"]
+    },
+    {
+      "path": "public/profile-dark.png",
+      "origin": "pre-existing user-supplied portrait photograph (dark theme)",
+      "usedIn": ["src/components/portfolio/HeroIndex.astro", "src/components/ui/ThemeProfileImage.astro"]
+    },
+    {
+      "path": "public/portfolio.png",
+      "origin": "pre-existing user-supplied Open Graph / portfolio preview image",
+      "usedIn": ["src/pages/index.astro", "src/layouts/Layout.astro"]
+    }
+  ]
+}

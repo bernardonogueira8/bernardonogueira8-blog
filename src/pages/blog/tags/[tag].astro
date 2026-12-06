@@ -1,33 +1,87 @@
 ---
-import Layout from '../../../layouts/Layout.astro';
-import BlogPost from '../../../components/blog/BlogPost.astro';
-import Heading from '../../../components/ui/Heading.astro';
-import { getPostsByTag } from '../../../lib/posts';
+import Layout from "../../../layouts/Layout.astro";
+import BlogPost from "../../../components/blog/BlogPost.astro";
+import { getPostsByTag, estimateReadingTime } from "../../../lib/posts";
 
 const { tag } = Astro.params;
-const posts = tag ? await getPostsByTag(decodeURIComponent(tag)) : [];
+let decodedTag = tag || "";
+if (tag) {
+  try {
+    decodedTag = decodeURIComponent(tag);
+  } catch {
+    decodedTag = tag;
+  }
+}
+const posts = decodedTag ? await getPostsByTag(decodedTag) : [];
 ---
 
-<Layout pageTitle={tag ? `Postagens sobre ${tag}` : 'Tags'}>
-    <section class="py-8">
-        <div class="flex flex-col gap-8 max-w-4xl mx-auto">
-            <Heading text="Postagens sobre" textGradient={tag}/>
-            {
-                posts.length > 0 ? (
-                    posts.map((post) => (
-                        <BlogPost
-                            url={`/blog/posts/${post.slug}`}
-                            title={post.title}
-                            date={post.pub_date}
-                            tags={post.tags}
-                            languages={post.languages}
-                            image={post.image_url ? { url: post.image_url, alt: post.image_alt || post.title } : undefined}
-                        />
-                    ))
-                ) : (
-                    <p class="text-center text-neutral-400 py-12">Nenhum post encontrado com esta tag.</p>
-                )
+<Layout
+  pageTitle={decodedTag ? `Publicações sobre #${decodedTag} | Bernardo Nogueira` : "Tags | Bernardo Nogueira"}
+  description={`Artigos e estudos de caso relacionados ao tema ${decodedTag}.`}
+>
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-12 sm:py-16 space-y-8">
+    <div class="space-y-4 pb-6 border-b border-ink/12 dark:border-ivory/12">
+      <div class="flex flex-wrap items-center gap-4">
+        <a
+          href="/blog/"
+          class="inline-flex items-center gap-2 min-h-11 font-sans text-sm font-medium text-ink-muted dark:text-ivory-muted hover:text-brass-ink dark:hover:text-brass transition-colors"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Voltar ao Blog</span>
+        </a>
+        <span class="text-ink/20 dark:text-ivory/20" aria-hidden="true">·</span>
+        <a
+          href="/blog/tags/"
+          class="inline-flex items-center min-h-11 font-sans text-sm font-medium text-brass-ink dark:text-brass hover:underline underline-offset-4"
+        >
+          Todas as tags
+        </a>
+      </div>
+
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h1 class="font-serif font-light text-4xl sm:text-5xl text-ink dark:text-ivory tracking-tight">
+          Publicações sobre <em class="font-normal italic text-brass-ink dark:text-brass">#{decodedTag}</em>
+        </h1>
+        <span class="font-mono text-xs tabular-nums text-ink-muted dark:text-ivory-muted">
+          {posts.length} {posts.length === 1 ? "publicação" : "publicações"}
+        </span>
+      </div>
+    </div>
+
+    {posts.length > 0 ? (
+      <div class="divide-y divide-ink/12 dark:divide-ivory/12 border-b border-ink/12 dark:border-ivory/12">
+        {posts.map((post) => (
+          <BlogPost
+            url={`/blog/posts/${post.slug}`}
+            title={post.title}
+            date={post.pub_date}
+            description={post.description}
+            tags={post.tags || []}
+            languages={post.languages || []}
+            image={
+              post.image_url
+                ? { url: post.image_url, alt: post.image_alt || post.title }
+                : undefined
             }
-        </div>
-    </section>
+            mediumUrl={post.medium_url}
+            isProject={Boolean(post.project)}
+            readingTime={estimateReadingTime(post.content)}
+            headingLevel="h2"
+          />
+        ))}
+      </div>
+    ) : (
+      <div class="py-16 text-center border-b border-ink/12 dark:border-ivory/12 space-y-4">
+        <p class="font-serif text-2xl font-light text-ink dark:text-ivory">
+          Nenhuma publicação encontrada com a tag #{decodedTag}.
+        </p>
+        <a
+          href="/blog/"
+          class="inline-flex items-center justify-center min-h-11 px-5 py-2.5 rounded-md font-sans text-sm font-medium border border-ink/50 dark:border-ivory/40 text-ink dark:text-ivory hover:border-brass-ink dark:hover:border-brass transition-colors"
+        >
+          Explorar todas as publicações
+        </a>
+      </div>
+    )}
+  </section>
 </Layout>

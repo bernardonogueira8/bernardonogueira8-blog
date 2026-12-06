@@ -1,71 +1,59 @@
 ---
 import Navigation from "./Navigation.astro";
 import ThemeIcon from "../ui/ThemeIcon.astro";
-import Social from "../ui/Social.astro";
-import Tradutor from "../ui/LanguageSwitcher.astro";
-
+import LanguageSwitcher from "../ui/LanguageSwitcher.astro";
 import { Icon } from "astro-icon/components";
-import { getCollection } from "astro:content";
+import { getProfile } from "../../lib/profile";
 
-const [staticData] = await getCollection("staticData");
-const { github, githubIconName, linkedin, linkedinIconName } = staticData.data;
+const profile = await getProfile();
+const profileName = profile.profile_name || "Bernardo Nogueira";
 
-const currentPath = Astro.url.pathname;
-const routes = ["/", "/portfolio", "/about-me", "/certificados"];
-
-// Check if the current route is in the list of routes
-const isActiveRoute = routes.includes(currentPath);
-
-const navItems = isActiveRoute
-  ? ["home", "experience", "projects", "certificates", "about", "blog"]
-  : ["home", "blog", "certificates", "about"]; // Change the items
+// Consistent 5-item navigation across all public routes
+const navItems: ("home" | "projects" | "certificates" | "blog" | "about")[] = [
+  "home",
+  "projects",
+  "certificates",
+  "blog",
+  "about",
+];
 ---
 
 <header
+  id="site-header"
   role="banner"
-  aria-label="Main navigation"
-  class="sticky top-0 z-50 w-full p-4 font-medium text-blacktext dark:text-zinc-300 dark:bg-[#0E0E11]/80 dark:border-b dark:border-zinc-800 bg-white/90 backdrop-blur-xs dark:backdrop-blur-xs max-md:z-50 max-md:px-0 transition-all"
+  class="sticky top-0 z-50 w-full border-b border-ink/12 dark:border-ivory/12 bg-paper/92 dark:bg-obsidian/92 backdrop-blur-md transition-colors"
 >
-  <div
-    class="relative mx-auto flex max-w-7xl flex-row items-center justify-between max-xl:px-6"
-  >
-    <a href="/" aria-label="Go to home">
-      <Icon
-        name="logo"
-        class="h-6 cursor-pointer transition-all hover:text-mint-300"
-        aria-hidden="true"
-      />
+  <div class="relative mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-10 h-16">
+    <!-- Brand Wordmark (safe width down to 360px viewports) -->
+    <a
+      href="/"
+      aria-label={`Voltar ao início — ${profileName}`}
+      class="inline-flex items-center gap-2 min-h-11 min-w-0 py-2 text-ink dark:text-ivory hover:text-brass-ink dark:hover:text-brass transition-colors"
+    >
+      <span class="font-serif text-lg sm:text-xl font-medium tracking-tight shrink-0">BN</span>
+      <span class="text-ink/30 dark:text-ivory/30 text-xs select-none shrink-0" aria-hidden="true">·</span>
+      <span class="font-serif text-base sm:text-xl font-normal tracking-tight truncate">{profileName}</span>
     </a>
 
+    <!-- Primary Navigation (Desktop inline, Mobile drawer) -->
     <Navigation items={navItems} />
 
-    <div class="flex items-center justify-between gap-4 text-xl">
-      <div
-        class="max-md:hidden flex items-center justify-center gap-4"
-        role="group"
-      >
-        <Tradutor />
-        <Social link={github} iconName={githubIconName} />
-        <Social link={linkedin} iconName={linkedinIconName} />
-      </div>
-    </div>
-    <div class="flex items-center gap-4 text-xl md:pl-4">
+    <!-- Utility Controls (Language & Theme always accessible on mobile and desktop) -->
+    <div class="flex items-center gap-0.5 sm:gap-2 shrink-0">
+      <LanguageSwitcher />
       <ThemeIcon />
-      
+
       <button
-        class="hamburger"
-        aria-label="Open menu"
+        type="button"
+        id="mobileMenuToggle"
+        class="hamburger inline-flex items-center justify-center min-h-11 min-w-11 rounded text-ink dark:text-ivory hover:text-brass-ink dark:hover:text-brass transition-colors"
+        aria-label="Abrir menu de navegação"
         aria-expanded="false"
         aria-controls="mobile-menu"
       >
-        <Icon name="bars" class="hamburger-icon bars-icon" aria-hidden="true" />
-        <Icon
-          name="xmark"
-          class="hamburger-icon xmark-icon"
-          aria-hidden="true"
-        />
+        <Icon name="bars" class="hamburger-icon bars-icon size-5" aria-hidden="true" />
+        <Icon name="xmark" class="hamburger-icon xmark-icon size-5" aria-hidden="true" />
       </button>
     </div>
   </div>
 </header>
-

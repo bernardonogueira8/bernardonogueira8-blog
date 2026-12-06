@@ -9,85 +9,55 @@ interface Props {
 }
 
 const { size = "md", lang, linkEnabled = true } = Astro.props as Props;
-
 const selectedLanguage = getLanguage(lang);
-
-const baseClasses = {
-  container: [
-    "inline-flex items-center w-fit",
-    "bg-white/95 dark:bg-zinc-900/90 text-zinc-800 dark:text-zinc-200",
-    "border border-zinc-200/90 dark:border-white/10",
-    "rounded-full shadow-2xs backdrop-blur-xs",
-    "transition-all duration-200 ease-out",
-    "hover:border-sunset-400 dark:hover:border-sunset-400/60 hover:bg-sunset-50/70 dark:hover:bg-zinc-800/90 hover:text-sunset-900 dark:hover:text-white hover:scale-[1.04] hover:shadow-xs active:scale-95",
-  ].join(" "),
-  iconContainer: [
-    "flex items-center justify-center shrink-0",
-    "aspect-square",
-    "bg-zinc-950 dark:bg-black/90 text-white rounded-full shadow-inner",
-  ].join(" "),
-};
 
 const sizeClasses = {
   xs: {
-    container: "px-2 py-0.5 sm:px-2.5 sm:py-1 gap-1 sm:gap-1.5 text-xs font-semibold tracking-tight",
-    icon: "size-4 sm:size-4.5 p-0.5",
+    container: "px-2.5 py-1 gap-1.5 text-xs font-sans font-medium",
+    icon: "size-3.5",
   },
   md: {
-    container: "px-2.5 py-1 sm:px-3 sm:py-1.5 gap-1.5 text-xs sm:text-sm font-semibold tracking-tight",
-    icon: "size-5.5 sm:size-6 p-1",
+    container: "px-3 py-1.5 gap-2 text-xs sm:text-sm font-sans font-medium",
+    icon: "size-4",
   },
 };
 
-const getContainerClasses = () => {
-  return `${baseClasses.container} ${sizeClasses[size].container}`;
-};
+const sharedContainer = [
+  "inline-flex items-center w-fit rounded-md",
+  "border border-ink/30 dark:border-ivory/25",
+  "bg-paper-surface/70 dark:bg-obsidian-surface",
+  "text-ink dark:text-ivory/90",
+  sizeClasses[size].container,
+].join(" ");
 
-const getIconContainerClasses = () => {
-  return `${baseClasses.iconContainer} ${sizeClasses[size].icon} ${
-    selectedLanguage.className ? selectedLanguage.className : ""
-  }`;
-};
+const interactiveClasses =
+  "transition-colors hover:border-brass-ink dark:hover:border-brass hover:text-brass-ink dark:hover:text-brass min-h-11 px-3";
 ---
 
 {
   linkEnabled ? (
     <a
-      class="cursor-pointer group/capsule inline-block"
-      href={`/blog/techs/${lang}`}
-      aria-label={`Ver artigos sobre ${selectedLanguage.name}`}
-      role="link"
+      class={`${sharedContainer} ${interactiveClasses}`}
+      href={`/blog/techs/${encodeURIComponent(lang)}`}
+      aria-label={`Ver publicações sobre ${selectedLanguage.name}`}
     >
       <span
-        class={getContainerClasses()}
-        role="presentation"
+        class={`inline-flex items-center justify-center shrink-0 ${sizeClasses[size].icon}`}
         aria-hidden="true"
       >
-        <div
-          class={getIconContainerClasses()}
-          role="img"
-          aria-label={`${selectedLanguage.name} icon`}
-        >
-          <Icon class="w-full! h-full!" name={selectedLanguage.iconName} />
-        </div>
-        <span class="whitespace-nowrap">{selectedLanguage.name}</span>
+        <Icon class="w-full! h-full!" name={selectedLanguage.iconName} />
       </span>
+      <span class="whitespace-nowrap">{selectedLanguage.name}</span>
     </a>
   ) : (
-    <span
-      class={`${getContainerClasses()} cursor-default select-none`}
-      role="presentation"
-      aria-hidden="true"
-    >
-      <div
-        class={getIconContainerClasses()}
-        role="img"
-        aria-label={`${selectedLanguage.name} icon`}
+    <span class={sharedContainer}>
+      <span
+        class={`inline-flex items-center justify-center shrink-0 ${sizeClasses[size].icon}`}
+        aria-hidden="true"
       >
         <Icon class="w-full! h-full!" name={selectedLanguage.iconName} />
-      </div>
+      </span>
       <span class="whitespace-nowrap">{selectedLanguage.name}</span>
     </span>
   )
 }
-

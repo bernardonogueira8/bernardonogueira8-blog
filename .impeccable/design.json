@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T19:03:00Z",
+  "title": "Design System: Bernardo Nogueira",
+  "extensions": {
+    "colorMeta": {
+      "brass": {
+        "role": "primary",
+        "displayName": "Brushed Brass",
+        "canonical": "#d6ad6e",
+        "tonalRamp": [
+          "#1c1408",
+          "#3d290c",
+          "#573a11",
+          "#6e4b16",
+          "#855c1d",
+          "#c49346",
+          "#d6ad6e",
+          "#f7f5f0"
+        ]
+      },
+      "brass-light": {
+        "role": "primary",
+        "displayName": "Warm Brass Sheen",
+        "canonical": "#e5c38a",
+        "tonalRamp": [
+          "#261b0b",
+          "#4a3412",
+          "#6c4c1b",
+          "#8f6727",
+          "#b4853b",
+          "#d6ad6e",
+          "#e5c38a",
+          "#f7efe0"
+        ]
+      },
+      "brass-ink": {
+        "role": "primary",
+        "displayName": "Burnished Brass Ink",
+        "canonical": "#855c1d",
+        "tonalRamp": [
+          "#1c1408",
+          "#3d290c",
+          "#573a11",
+          "#6e4b16",
+          "#855c1d",
+          "#9a6c27",
+          "#d6ad6e",
+          "#efece4"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#f7f5f0",
+        "tonalRamp": [
+          "#262421",
+          "#47443e",
+          "#6b665e",
+          "#918b80",
+          "#b8b2a6",
+          "#d9d4c9",
+          "#efece4",
+          "#f7f5f0"
+        ]
+      },
+      "paper-surface": {
+        "role": "neutral",
+        "displayName": "Archival Linen",
+        "canonical": "#efece4",
+        "tonalRamp": [
+          "#24221e",
+          "#45413a",
+          "#686258",
+          "#8d867a",
+          "#b3ac9e",
+          "#d4cec1",
+          "#efece4",
+          "#f7f5f0"
+        ]
+      },
+      "obsidian": {
+        "role": "neutral",
+        "displayName": "Deep Obsidian",
+        "canonical": "#0b0a09",
+        "tonalRamp": [
+          "#0b0a09",
+          "#141210",
+          "#24211e",
+          "#3d3934",
+          "#615b53",
+          "#8f877d",
+          "#c7bfb3",
+          "#f5ede0"
+        ]
+      },
+      "obsidian-surface": {
+        "role": "neutral",
+        "displayName": "Charcoal Slate",
+        "canonical": "#141210",
+        "tonalRamp": [
+          "#0b0a09",
+          "#141210",
+          "#26231f",
+          "#403c36",
+          "#645e56",
+          "#91897e",
+          "#c9c1b5",
+          "#f5ede0"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Charcoal Ink",
+        "canonical": "#181715",
+        "tonalRamp": [
+          "#0b0a09",
+          "#181715",
+          "#2e2c28",
+          "#4a4640",
+          "#6d6860",
+          "#989288",
+          "#ccc7bd",
+          "#f7f5f0"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Weathered Umber",
+        "canonical": "#57524a",
+        "tonalRamp": [
+          "#181715",
+          "#2d2a25",
+          "#423e38",
+          "#57524a",
+          "#777167",
+          "#9d968b",
+          "#cbc5ba",
+          "#f7f5f0"
+        ]
+      },
+      "ivory": {
+        "role": "neutral",
+        "displayName": "Warm Ivory",
+        "canonical": "#f5ede0",
+        "tonalRamp": [
+          "#141210",
+          "#2e2a24",
+          "#4f483e",
+          "#756c5f",
+          "#9e9383",
+          "#c7bcac",
+          "#e4d9c9",
+          "#f5ede0"
+        ]
+      },
+      "ivory-muted": {
+        "role": "neutral",
+        "displayName": "Parchment Gray",
+        "canonical": "#b5ac9f",
+        "tonalRamp": [
+          "#141210",
+          "#2b2824",
+          "#47423c",
+          "#686259",
+          "#8d867b",
+          "#b5ac9f",
+          "#d8d0c4",
+          "#f5ede0"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero thesis h1 (upright light Cormorant Garamond) and top-level page display headings."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Major section titles (Projetos Selecionados, Experiência & Trajetória, Contact) with optional single-phrase italic brass emphasis, plus secondary rail headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project card titles, career timeline role headings, markdown h3, and the header brand wordmark."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All UI controls, navigation links, footer quick links, portrait captions, editorial summaries, timeline narratives, and article prose in Instrument Sans (60ch–65ch measure)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tabular JetBrains Mono strictly for dates, certified workload hours, counts, technical indices, taxonomy capsules, email/year telemetry, and code."
+      }
+    },
+    "shadows": [
+      {
+        "name": "header-glass",
+        "value": "backdrop-filter: blur(12px)",
+        "purpose": "Softens scrolling hairlines and content behind the sticky 64px header (92% ground opacity) and mobile drawer (98% ground opacity); zero box-shadows are used anywhere in the system."
+      }
+    ],
+    "motion": [
+      {
+        "name": "transition-default",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Standard color and hairline border state transitions on buttons, links, cards, and capsules."
+      },
+      {
+        "name": "transition-popover",
+        "value": "200ms ease",
+        "purpose": "Opacity and visibility fade for the border-only language selector popover."
+      },
+      {
+        "name": "transition-media-zoom",
+        "value": "500ms ease-out",
+        "purpose": "Subtle motion-safe 1.03 scale zoom on project card 16:10 thumbnails on hover."
+      },
+      {
+        "name": "transition-portrait-flip",
+        "value": "850ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "3D Y-axis 180deg flip between light and dark portraits in ThemeProfileImage when toggling theme."
+      },
+      {
+        "name": "animation-geo-draw",
+        "value": "1400ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Restrained stroke-dashoffset draw-in for primary geodesic SVG arcs over the full-bleed hero portrait plate (gated by prefers-reduced-motion: no-preference)."
+      },
+      {
+        "name": "reduced-motion-override",
+        "value": "0.01ms !important",
+        "purpose": "Global prefers-reduced-motion: reduce clamp disabling smooth scroll, CSS animations, and transitions."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary-light",
+      "description": "High-contrast primary action control (solid Charcoal Ink on Warm Paper in light mode; Brushed Brass on Deep Obsidian in dark mode).",
+      "html": "<a href=\"#contact\" class=\"ds-btn-primary\">Fale Comigo</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 20px; border-radius: 6px; border: 1px solid transparent; background: var(--color-ink, #181715); color: var(--color-paper, #f7f5f0); font-family: var(--font-sans, 'Instrument Sans', system-ui, sans-serif); font-size: 14px; font-weight: 500; line-height: 1; text-decoration: none; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-primary:hover { background: var(--color-brass-ink, #855c1d); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-brass-ink, #855c1d); outline-offset: 3px; } .dark .ds-btn-primary { background: var(--color-brass, #d6ad6e); color: var(--color-obsidian, #0b0a09); } .dark .ds-btn-primary:hover { background: var(--color-brass-light, #e5c38a); } .dark .ds-btn-primary:focus-visible { outline-color: var(--color-brass, #d6ad6e); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary-light",
+      "description": "WCAG 1.4.11 high-contrast hairline-bordered secondary action paired with optional tabular monospace telemetry such as certified Lattes hours.",
+      "html": "<a href=\"/certificados\" class=\"ds-btn-secondary\"><span>Acervo Lattes</span><span class=\"ds-btn-meta\">· 1.240h</span><span aria-hidden=\"true\">↗</span></a>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 20px; border-radius: 6px; border: 1px solid rgba(24, 23, 21, 0.45); background: transparent; color: var(--color-ink, #181715); font-family: var(--font-sans, 'Instrument Sans', system-ui, sans-serif); font-size: 14px; font-weight: 500; line-height: 1; text-decoration: none; cursor: pointer; transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-secondary:hover { border-color: var(--color-brass-ink, #855c1d); color: var(--color-brass-ink, #855c1d); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--color-brass-ink, #855c1d); outline-offset: 3px; } .ds-btn-meta { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--color-brass-ink, #855c1d); } .dark .ds-btn-secondary { border-color: rgba(245, 237, 224, 0.4); color: var(--color-ivory, #f5ede0); } .dark .ds-btn-secondary:hover { border-color: var(--color-brass, #d6ad6e); color: var(--color-brass, #d6ad6e); } .dark .ds-btn-secondary:focus-visible { outline-color: var(--color-brass, #d6ad6e); } .dark .ds-btn-meta { color: var(--color-brass, #d6ad6e); }"
+    },
+    {
+      "name": "Technical Capsule Chip",
+      "kind": "chip",
+      "refersTo": "capsule-light",
+      "description": "Accessible 44px-tall monospace technology chip with WCAG 1.4.11 hairline border linking to filtered blog/project taxonomy views.",
+      "html": "<a href=\"/blog/techs/python\" class=\"ds-capsule\"><svg class=\"ds-capsule-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" aria-hidden=\"true\"><polyline points=\"16 18 22 12 16 6\"></polyline><polyline points=\"8 6 2 12 8 18\"></polyline></svg><span>Python</span></a>",
+      "css": ".ds-capsule { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 4px 12px; border-radius: 6px; border: 1px solid rgba(24, 23, 21, 0.3); background: rgba(239, 236, 228, 0.7); color: var(--color-ink, #181715); font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 12px; line-height: 1.4; text-decoration: none; white-space: nowrap; transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-capsule:hover { border-color: var(--color-brass-ink, #855c1d); color: var(--color-brass-ink, #855c1d); } .ds-capsule:focus-visible { outline: 2px solid var(--color-brass-ink, #855c1d); outline-offset: 3px; } .ds-capsule-icon { width: 14px; height: 14px; flex-shrink: 0; } .dark .ds-capsule { border-color: rgba(245, 237, 224, 0.25); background: var(--color-obsidian-surface, #141210); color: rgba(245, 237, 224, 0.9); } .dark .ds-capsule:hover { border-color: var(--color-brass, #d6ad6e); color: var(--color-brass, #d6ad6e); } .dark .ds-capsule:focus-visible { outline-color: var(--color-brass, #d6ad6e); }"
+    },
+    {
+      "name": "Project Case-Study Card",
+      "kind": "card",
+      "refersTo": "card-light",
+      "description": "Flat hairline-framed project card with 16:10 visual header, Cormorant Garamond title above tabular mono date, 3-line summary, and 44px Instrument Sans CTA.",
+      "html": "<article class=\"ds-card\"><a href=\"#\" tabindex=\"-1\" aria-hidden=\"true\" class=\"ds-card-media\"><svg class=\"ds-card-geo\" viewBox=\"0 0 320 200\" fill=\"none\" aria-hidden=\"true\"><line x1=\"0\" y1=\"100\" x2=\"320\" y2=\"100\" stroke=\"currentColor\" stroke-width=\"0.75\" /><line x1=\"160\" y1=\"0\" x2=\"160\" y2=\"200\" stroke=\"currentColor\" stroke-width=\"0.75\" /><circle cx=\"160\" cy=\"100\" r=\"56\" stroke=\"currentColor\" stroke-width=\"0.75\" /></svg><span class=\"ds-card-placeholder\">Estudo de Caso</span></a><div class=\"ds-card-body\"><h3 class=\"ds-card-title\"><a href=\"#\">Painel Epidemiológico em Saúde Pública</a></h3><p class=\"ds-card-date\">mar. de 2026</p><p class=\"ds-card-desc\">Análise de indicadores assistenciais e modelagem preditiva aplicada a bases do SUS com Python e Power BI.</p><div class=\"ds-card-footer\"><a href=\"#\" class=\"ds-card-link\">Ler estudo de caso <span aria-hidden=\"true\">→</span></a></div></div></article>",
+      "css": ".ds-card { display: flex; flex-direction: column; max-width: 380px; border-radius: 8px; border: 1px solid rgba(24, 23, 21, 0.12); background: rgba(239, 236, 228, 0.35); overflow: hidden; transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-card:hover { border-color: rgba(133, 92, 29, 0.5); } .ds-card-media { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 10; background: var(--color-paper-surface, #efece4); border-bottom: 1px solid rgba(24, 23, 21, 0.1); text-decoration: none; overflow: hidden; } .ds-card-geo { position: absolute; inset: 0; width: 100%; height: 100%; color: rgba(133, 92, 29, 0.18); } .ds-card-placeholder { position: relative; font-family: var(--font-sans, 'Instrument Sans', system-ui, sans-serif); font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-brass-ink, #855c1d); } .ds-card-body { display: flex; flex-direction: column; gap: 12px; padding: 24px; } .ds-card-title { margin: 0; font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif); font-size: 24px; font-weight: 400; line-height: 1.3; color: var(--color-ink, #181715); } .ds-card-title a { color: inherit; text-decoration: none; transition: color 150ms ease; } .ds-card:hover .ds-card-title a { color: var(--color-brass-ink, #855c1d); text-decoration: underline; text-underline-offset: 4px; } .ds-card-date { margin: 0; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--color-brass-ink, #855c1d); } .ds-card-desc { margin: 0; font-family: var(--font-sans, 'Instrument Sans', system-ui, sans-serif); font-size: 14px; line-height: 1.6; color: var(--color-ink-muted, #57524a); } .ds-card-footer { padding-top: 12px; border-top: 1px solid rgba(24, 23, 21, 0.1); } .ds-card-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-family: var(--font-sans, 'Instrument Sans', system-ui, sans-serif); font-size: 14px; font-weight: 500; color: var(--color-brass-ink, #855c1d); text-decoration: none; } .ds-card-link:hover { text-decoration: underline; text-underline-offset: 4px; } .ds-card-link:focus-visible, .ds-card-title a:focus-visible { outline: 2px solid var(--color-brass-ink, #855c1d); outline-offset: 3px; } .dark .ds-card { border-color: rgba(245, 237, 224, 0.12); background: rgba(20, 18, 16, 0.8); } .dark .ds-card:hover { border-color: rgba(214, 173, 110, 0.5); } .dark .ds-card-media { background: #100e0c; border-bottom-color: rgba(245, 237, 224, 0.1); } .dark .ds-card-geo { color: rgba(214, 173, 110, 0.22); } .dark .ds-card-placeholder, .dark .ds-card-date, .dark .ds-card-link { color: var(--color-brass, #d6ad6e); } .dark .ds-card-title { color: var(--color-ivory, #f5ede0); } .dark .ds-card:hover .ds-card-title a { color: var(--color-brass, #d6ad6e); } .dark .ds-card-desc { color: var(--color-ivory-muted, #b5ac9f); } .dark .ds-card-footer { border-top-color: rgba(245, 237, 224, 0.1); } .dark .ds-card-link:focus-visible, .dark .ds-card-title a:focus-visible { outline-color: var(--color-brass, #d6ad6e); }"
+    },
+    {
+      "name": "Sticky Hairline Navigation",
+      "kind": "nav",
+      "refersTo": "header-light",
+      "description": "Single-row 64px frosted sticky header with BN serif wordmark, 5 Instrument Sans route links, and 44px language/theme utility buttons.",
+      "html": "<header class=\"ds-header\"><div class=\"ds-header-inner\"><a href=\"/\" class=\"ds-wordmark\"><span class=\"ds-monogram\">BN</span><span class=\"ds-dot\" aria-hidden=\"true\">·</span><span>Bernardo Nogueira</span></a><nav class=\"ds-nav\" aria-label=\"Navegação principal\"><a href=\"/#home\" class=\"ds-nav-link ds-nav-active\" aria-current=\"page\">Início</a><a href=\"/#projects\" class=\"ds-nav-link\">Projetos</a><a href=\"/certificados\" class=\"ds-nav-link\">Certificados</a><a href=\"/blog/\" class=\"ds-nav-link\">Blog</a><a href=\"/about-me\" class=\"ds-nav-link\">Sobre</a></nav><div class=\"ds-header-utils\"><button type=\"button\" class=\"ds-icon-btn\" aria-label=\"Selecionar idioma\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"2\" y1=\"12\" x2=\"22\" y2=\"12\"></line><path d=\"M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z\"></path></svg></button><button type=\"button\" class=\"ds-icon-btn\" aria-label=\"Alternar tema\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"></circle><path d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41\"></path></svg></button></div></div></header>",
+      "css": ".ds-header { width: 100%; border-bottom: 1px solid rgba(24, 23, 21, 0.12); background: rgba(247, 245, 240, 0.92); backdrop-filter: blur(12px); } .ds-header-inner { display: flex; align-items: center; justify-content: space-between; max-width: 1280px; height: 64px; margin: 0 auto; padding: 0 24px; gap: 16px; } .ds-wordmark { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif); font-size: 20px; font-weight: 400; letter-spacing: -0.01em; color: var(--color-ink, #181715); text-decoration: none; transition: color 150ms ease; } .ds-wordmark:hover { color: var(--color-brass-ink, #855c1d); } .ds-monogram { font-weight: 500; } .ds-dot { color: rgba(24, 23, 21, 0.25); font-size: 12px; } .ds-nav { display: flex; align-items: center; gap: 24px; } .ds-nav-link { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-sans, 'Instrument Sans', system-ui, sans-serif); font-size: 14px; font-weight: 400; color: rgba(24, 23, 21, 0.8); text-decoration: none; transition: color 150ms ease; } .ds-nav-link:hover, .ds-nav-active { color: var(--color-brass-ink, #855c1d); } .ds-nav-active { font-weight: 500; } .ds-header-utils { display: flex; align-items: center; gap: 8px; } .ds-icon-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border: 0; border-radius: 4px; background: transparent; color: rgba(24, 23, 21, 0.8); cursor: pointer; transition: color 150ms ease; } .ds-icon-btn:hover { color: var(--color-brass-ink, #855c1d); } .ds-icon-btn:focus-visible, .ds-nav-link:focus-visible, .ds-wordmark:focus-visible { outline: 2px solid var(--color-brass-ink, #855c1d); outline-offset: 3px; } .dark .ds-header { border-bottom-color: rgba(245, 237, 224, 0.12); background: rgba(11, 10, 9, 0.92); } .dark .ds-wordmark { color: var(--color-ivory, #f5ede0); } .dark .ds-wordmark:hover { color: var(--color-brass, #d6ad6e); } .dark .ds-dot { color: rgba(245, 237, 224, 0.25); } .dark .ds-nav-link, .dark .ds-icon-btn { color: rgba(245, 237, 224, 0.8); } .dark .ds-nav-link:hover, .dark .ds-nav-active, .dark .ds-icon-btn:hover { color: var(--color-brass, #d6ad6e); } .dark .ds-icon-btn:focus-visible, .dark .ds-nav-link:focus-visible, .dark .ds-wordmark:focus-visible { outline-color: var(--color-brass, #d6ad6e); }"
+    },
+    {
+      "name": "Highlights Ledger Row",
+      "kind": "custom",
+      "refersTo": "ledger-row-light",
+      "description": "Tabular 12-column Em Destaque index row pairing tabular mono metadata, Instrument Sans title, and hover-nudged arrow.",
+      "html": "<div class=\"ds-ledger\"><a href=\"/certificados\" class=\"ds-ledger-row\"><span class=\"ds-ledger-meta\">Lattes · 24 registros</span><span class=\"ds-ledger-title\">5 Formações, 9 Eventos e 10 Cursos (1.240h)</span><span class=\"ds-ledger-arrow\" aria-hidden=\"true\">↗</span></a></div>",
+      "css": ".ds-ledger { border-top: 1px solid rgba(24, 23, 21, 0.12); border-bottom: 1px solid rgba(24, 23, 21, 0.12); } .ds-ledger-row { display: grid; grid-template-columns: 4fr 7fr 1fr; gap: 16px; align-items: baseline; padding: 14px 8px; border-radius: 4px; text-decoration: none; transition: background-color 150ms ease; } .ds-ledger-row:hover { background: rgba(24, 23, 21, 0.03); } .ds-ledger-row:focus-visible { outline: 2px solid var(--color-brass-ink, #855c1d); outline-offset: 3px; } .ds-ledger-meta { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--color-brass-ink, #855c1d); } .ds-ledger-title { font-family: var(--font-sans, 'Instrument Sans', system-ui, sans-serif); font-size: 15px; color: var(--color-ink, #181715); transition: color 150ms ease; } .ds-ledger-row:hover .ds-ledger-title { color: var(--color-brass-ink, #855c1d); } .ds-ledger-arrow { text-align: right; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 12px; color: var(--color-ink-muted, #57524a); transition: transform 150ms ease, color 150ms ease; } .ds-ledger-row:hover .ds-ledger-arrow { color: var(--color-brass-ink, #855c1d); transform: translate(2px, -2px); } .dark .ds-ledger { border-color: rgba(245, 237, 224, 0.12); } .dark .ds-ledger-row:hover { background: rgba(245, 237, 224, 0.03); } .dark .ds-ledger-row:focus-visible { outline-color: var(--color-brass, #d6ad6e); } .dark .ds-ledger-meta { color: var(--color-brass, #d6ad6e); } .dark .ds-ledger-title { color: var(--color-ivory, #f5ede0); } .dark .ds-ledger-row:hover .ds-ledger-title, .dark .ds-ledger-row:hover .ds-ledger-arrow { color: var(--color-brass, #d6ad6e); } .dark .ds-ledger-arrow { color: var(--color-ivory-muted, #b5ac9f); }"
+    },
+    {
+      "name": "Editorial Portrait Plate",
+      "kind": "custom",
+      "refersTo": "portrait-plate-light",
+      "description": "Sharp-edged, zero-shadow full-bleed hero plate merging a warm-graded portrait and radial vignette with architectural brass SVG geometry and an Instrument Sans caption strip.",
+      "html": "<div class=\"ds-plate\"><div class=\"ds-plate-stage\"><div class=\"ds-plate-portrait\" aria-hidden=\"true\">BN</div><div class=\"ds-plate-vignette\" aria-hidden=\"true\"></div><svg class=\"ds-plate-svg\" viewBox=\"0 0 480 340\" fill=\"none\" aria-hidden=\"true\"><line x1=\"240\" y1=\"16\" x2=\"240\" y2=\"324\" stroke=\"currentColor\" stroke-width=\"0.85\" /><line x1=\"24\" y1=\"196\" x2=\"456\" y2=\"196\" stroke=\"currentColor\" stroke-width=\"0.85\" /><circle class=\"ds-plate-arc\" cx=\"240\" cy=\"166\" r=\"118\" stroke=\"currentColor\" stroke-width=\"0.9\" /><circle cx=\"240\" cy=\"166\" r=\"88\" stroke=\"currentColor\" stroke-width=\"0.65\" stroke-dasharray=\"3 6\" /></svg></div><div class=\"ds-plate-caption\">Salvador, BA · Ciência de Dados · Educação Matemática · Gastronomia</div></div>",
+      "css": ".ds-plate { display: flex; flex-direction: column; max-width: 420px; border: 1px solid rgba(24, 23, 21, 0.15); background: var(--color-paper-surface, #efece4); overflow: hidden; } .ds-plate-stage { position: relative; min-height: 300px; overflow: hidden; background: var(--color-paper-surface, #efece4); } .ds-plate-portrait { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: linear-gradient(180deg, #dcd5c8 0%, #cfc6b6 100%); filter: grayscale(42%) sepia(14%) contrast(1.06) brightness(0.96); font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif); font-size: 64px; font-weight: 300; color: var(--color-ink-muted, #57524a); } .ds-plate-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse 78% 78% at 50% 42%, rgba(247, 245, 240, 0) 42%, rgba(239, 236, 228, 0.72) 86%, rgba(239, 236, 228, 0.96) 100%); pointer-events: none; } .ds-plate-svg { position: absolute; inset: 0; width: 100%; height: 100%; color: rgba(133, 92, 29, 0.45); pointer-events: none; } .ds-plate-caption { padding: 12px 16px; border-top: 1px solid rgba(24, 23, 21, 0.12); background: var(--color-paper, #f7f5f0); text-align: center; font-family: var(--font-sans, 'Instrument Sans', system-ui, sans-serif); font-size: 12px; color: var(--color-ink-muted, #57524a); } @media (prefers-reduced-motion: no-preference) { .ds-plate-arc { stroke-dasharray: 1200; stroke-dashoffset: 0; animation: ds-geo-draw 1.4s cubic-bezier(0.22, 1, 0.36, 1) both; } @keyframes ds-geo-draw { from { stroke-dashoffset: 260; opacity: 0.4; } to { stroke-dashoffset: 0; opacity: 1; } } } .dark .ds-plate { border-color: rgba(245, 237, 224, 0.15); background: var(--color-obsidian-surface, #141210); } .dark .ds-plate-stage { background: var(--color-obsidian, #0b0a09); } .dark .ds-plate-portrait { background: linear-gradient(180deg, #221f1b 0%, #141210 100%); filter: grayscale(72%) sepia(18%) contrast(1.12) brightness(0.84); color: var(--color-ivory-muted, #b5ac9f); } .dark .ds-plate-vignette { background: radial-gradient(ellipse 76% 78% at 50% 42%, rgba(11, 10, 9, 0.05) 38%, rgba(11, 10, 9, 0.72) 82%, rgba(11, 10, 9, 0.96) 100%); } .dark .ds-plate-svg { color: rgba(214, 173, 110, 0.5); } .dark .ds-plate-caption { border-top-color: rgba(245, 237, 224, 0.12); background: var(--color-obsidian, #0b0a09); color: var(--color-ivory-muted, #b5ac9f); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Archival Plate & Ledger",
+    "overview": "This design system unifies Bernardo Nogueira's applied Data Science and Business Intelligence portfolio, long-form technical articles, and verifiable Lattes academic archive under one quiet editorial identity. Rather than mimicking glossy SaaS marketing pages or neon-accented developer bento grids, every surface behaves like a printed scientific monograph paired with a structured institutional ledger. Warm archival paper and deep warm obsidian carry crisp hairline partitions, disciplined serif hierarchy, and tabular monospace metadata so both hiring managers and academic reviewers can verify work without visual noise.\n\nBoth light and dark themes are first-class citizens bootstrapped before first paint to avoid theme flash while honoring system preferences. Visual emphasis comes from scale contrast, strictly flat hairline rules, and a single brushed-brass accent family calibrated separately for light and dark grounds to uphold WCAG AA text contrast and WCAG 1.4.11 non-text boundary contrast. Motion stays purposeful and restrained—reserved for micro-feedback, a single `1.4s` geometric SVG draw-in, media framing, and the theme-responsive portrait flip—and yields immediately to `prefers-reduced-motion: reduce`.",
+    "keyCharacteristics": [
+      "Dual-ground archival palette: Warm Paper (#f7f5f0) and Deep Obsidian (#0b0a09) with low-contrast secondary surfaces rather than stark pure white or cold black.",
+      "Single calibrated brass accent: Burnished Brass Ink (#855c1d) for WCAG AA contrast on light paper, and Brushed Brass (#d6ad6e) for high-contrast highlights and primary fills on dark obsidian.",
+      "Three-voice editorial typography: Light-weight Cormorant Garamond for monumental thesis and section display, Instrument Sans for all UI controls, navigation, captions, and reading prose, and tabular JetBrains Mono strictly for dates, workload hours, counts, and technical indices.",
+      "Strictly flat hairline architecture: Zero box-shadows across the entire system; full-width 1px dividers, WCAG 1.4.11 interactive borders, and subtle tonal shifts define hierarchy.",
+      "Accessibility by default: Universal 44px minimum touch targets across interactive links, buttons, chips, and selects, 2px brass focus rings with 3px offset, single <main> landmark with skip-to-content link, and global reduced-motion suppression."
+    ],
+    "rules": [
+      {
+        "name": "The Split-Brass Contrast Rule",
+        "body": "Never render Brushed Brass (#d6ad6e) as text or small iconography on Warm Paper (#f7f5f0) or Archival Linen (#efece4); light-mode brass text, active links, and focus outlines must always use Burnished Brass Ink (#855c1d) to maintain ≥ 4.5:1 WCAG AA contrast.",
+        "section": "colors"
+      },
+      {
+        "name": "The Single Accent Doctrine",
+        "body": "Brass is the sole chromatic accent across the system. Legacy Tailwind utility ramps (mint-*, riptide-*, sunset-*, fire-*) are aliased to the warm archival brass scale (#f7f5f0 through #1c1408) so secondary routes never regress into teal or neon gradients.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Mono Rule",
+        "body": "JetBrains Mono is strictly restricted to tabular dates, workload hours, counts, technical indices, email strings, and code—always paired with font-variant-numeric: tabular-nums whenever numbers align or update. Prose captions, navigation links, and action links must use Instrument Sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Single-Italic Emphasis Rule",
+        "body": "In Cormorant Garamond section headings, italic brass emphasis (font-normal italic) is limited to one closing phrase or conceptual pivot per heading, while the hero thesis h1 stays composed in upright light serif.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Surfaces, portraits, popovers, cards, capsules, and ledgers carry zero drop shadows at rest or on hover. Separation is communicated through 1px borders (border-ink/25 / border-ivory/25 on popovers, border-ink/50 / border-ivory/40 on outlined buttons) and tonal ground shifts—never by glowing shadows or floating lifts.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use Burnished Brass Ink (#855c1d) for all light-mode brass text, icons, links, and focus rings, reserving Brushed Brass (#d6ad6e) for dark mode and solid dark-mode CTA fills.",
+      "Do keep Instrument Sans for all navigation links, action links, buttons, portrait captions, and 60ch–65ch prose, reserving JetBrains Mono (tabular-nums) strictly for tabular dates, workload hours, counts, technical indices, email strings, and code.",
+      "Do use border-ink/50 light / border-ivory/40 dark on outlined interactive buttons (border-ink/30 / border-ivory/25 on capsules; border-ink/25 / border-ivory/25 on border-only popovers) to meet WCAG 1.4.11 non-text boundary contrast.",
+      "Do separate layout regions with 1px hairline borders (12%–15% ink/ivory opacity) and subtle tonal shifts (paper ↔ paper-surface, obsidian ↔ obsidian-surface) with zero drop shadows.",
+      "Do enforce 44px minimum interactive hit targets (min-h-11 / 2.75rem) on buttons, links, footer links, linked capsules, and selects, maintain a single <main> landmark per page, and honor prefers-reduced-motion: reduce on every transition and SVG draw-in."
+    ],
+    "donts": [
+      "Don't place #d6ad6e text or small icons on Warm Paper (#f7f5f0) or Archival Linen (#efece4), where contrast drops below WCAG AA.",
+      "Don't add box-shadows, colored glows, glossy portrait glare overlays, gradient borders, or floating bento-box card lifts anywhere in the UI (violates The Flat-By-Default Rule).",
+      "Don't set prose captions, navigation links, or action links in JetBrains Mono, or introduce secondary neon/teal accent colors, pill-shaped (9999px) primary CTA buttons, or decorative uppercase eyebrow kickers above section titles.",
+      "Don't clip project grids behind absolute-positioned fade-out overlays, create duplicate keyboard tab stops on cards, or nest <main> elements inside Layout.astro.",
+      "Don't use raw emoji glyphs inside UI buttons or labels; use crisp inline SVGs or astro-icon vectors sized to 14px–20px."
+    ]
+  }
+}

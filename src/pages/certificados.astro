@@ -27,13 +27,6 @@ const profileName = profile.profile_name || "Bernardo Nogueira";
 const lattesUrl = meta.lattes_url || "http://lattes.cnpq.br/";
 ---
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link
-  href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-  rel="stylesheet"
-/>
-
 <Layout
   pageTitle={pageTitle}
   description={pageDescription}
@@ -282,7 +275,7 @@ const lattesUrl = meta.lattes_url || "http://lattes.cnpq.br/";
     <!-- SEÇÃO I: FORMAÇÃO EM 1 COLUNA                         -->
     <!-- SEÇÕES II & III: EVENTOS | CURSOS EM 2 COLUNAS        -->
     <!-- ===================================================== -->
-    <main class="max-w-7xl mx-auto px-6 sm:px-10 py-10 sm:py-14 space-y-14">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 py-10 sm:py-14 space-y-14">
       <!-- =================================================== -->
       <!-- I. FORMAÇÃO ACADÊMICA (EM UMA COLUNA)               -->
       <!-- =================================================== -->
@@ -541,7 +534,7 @@ const lattesUrl = meta.lattes_url || "http://lattes.cnpq.br/";
           </div>
         </section>
       </div>
-    </main>
+    </div>
   </div>
 
   <Contact />

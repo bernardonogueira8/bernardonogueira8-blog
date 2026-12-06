@@ -1,21 +1,23 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import Hero from "../../components/blog/Hero.astro";
-import Tags from "../../components/blog/Tags.astro";
 import ListPosts from "../../components/blog/ListPosts.astro";
+import Contact from "../../components/portfolio/Contact.astro";
+import { getAllPosts } from "../../lib/posts";
 
-const pageTitle = "Ciência de Dados, Matemática e Tecnologia | Blog de Bernardo Nogueira";
-const description = "Bem-vindo ao meu blog! Aqui compartilho projetos, artigos e reflexões sobre Data Science, Matemática, Programação e Educação.";
+const allPosts = await getAllPosts();
+
+const pageTitle = "Blog — Ciência de Dados, Matemática & Tecnologia | Bernardo Nogueira";
+const description =
+  "Artigos, estudos de caso e notas técnicas de Bernardo Nogueira sobre Ciência de Dados, BI em saúde pública, Educação Matemática e programação.";
 const ogimage = {
-    url: "/images/blogimage.webp",
-    alt: "Logo BN em fundo laranja com efeito de luz. Texto: 'Ciência de Dados e Matemática' e URL 'bernardonogueira8.github.io'."
+  url: "/portfolio.png",
+  alt: "Blog de Ciência de Dados, Matemática e Tecnologia de Bernardo Nogueira",
 };
 ---
 
 <Layout pageTitle={pageTitle} description={description} ogimage={ogimage}>
-    <Hero />
-    <Tags />
-    <div class="px-8 max-sm:px-4">
-        <ListPosts />
-    </div>
+  <Hero posts={allPosts} />
+  <ListPosts posts={allPosts} excludeLatest={true} initialLimit={8} />
+  <Contact />
 </Layout>

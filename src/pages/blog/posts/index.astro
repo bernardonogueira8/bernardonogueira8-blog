@@ -1,55 +1,75 @@
 ---
 import Layout from "../../../layouts/Layout.astro";
-import Hero from "../../../components/blog/Hero.astro";
 import Tags from "../../../components/blog/Tags.astro";
-import ListPosts from "../../../components/blog/ListPosts.astro";
-
-const pageTitle = "Ciência de Dados, Matemática e Tecnologia | Blog de Bernardo Nogueira";
-const description = "Bem-vindo ao meu blog! Aqui compartilho projetos, artigos e reflexões sobre Data Science, Matemática, Programação e Educação.";
-const ogimage = {
-    url: "/blogimage.webp",
-    alt: "Logo BN em fundo laranja com efeito de luz. Texto: 'Ciência de Dados e Matemática' e URL 'bernardonogueira8.github.io'."
-};
-const currentUrl = `${Astro.site}${Astro.url.pathname}`;
-const tweetText = encodeURIComponent(`"${pageTitle}"`);
-import Heading from "../../../components/ui/Heading.astro";
-import Share from "../../../components/ui/Share.astro";
-
 import Languages from "../../../components/blog/Languages.astro";
+import ListPosts from "../../../components/blog/ListPosts.astro";
+import Share from "../../../components/ui/Share.astro";
+import { getAllPosts } from "../../../lib/posts";
+
+const allPosts = await getAllPosts();
+const pageTitle = "Arquivo Completo de Publicações | Blog de Bernardo Nogueira";
+const description =
+  "Todas as publicações técnicas de Bernardo Nogueira sobre Ciência de Dados, Business Intelligence, Educação Matemática e programação.";
+const ogimage = {
+  url: "/portfolio.png",
+  alt: "Arquivo completo de publicações de Bernardo Nogueira",
+};
+const siteOrigin = Astro.site ? Astro.site.toString().replace(/\/$/, "") : new URL(Astro.url).origin;
+const currentUrl = `${siteOrigin}${Astro.url.pathname}`;
+const tweetText = encodeURIComponent(`"${pageTitle}"`);
 ---
 
 <Layout pageTitle={pageTitle} description={description} ogimage={ogimage}>
-  <div class="relative mx-auto max-w-7xl px-8 max-sm:px-4 gap-6">
-    <div
-      class="grid my-8 grid-cols-3 grid-rows-1 max-lg:grid-cols-1 max-lg:grid-rows-[1fr_auto] gap-12 max-md:gap-4"
-    >
-      <div class="lg:col-span-2">
-        <ListPosts all={true} />
+  <!-- Editorial Archive Masthead -->
+  <section class="border-b border-ink/12 dark:border-ivory/12">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-10 sm:py-14 space-y-4">
+      <a
+        href="/blog/"
+        class="inline-flex items-center gap-2 min-h-11 font-sans text-sm font-medium text-ink-muted dark:text-ivory-muted hover:text-brass-ink dark:hover:text-brass transition-colors"
+      >
+        <span aria-hidden="true">←</span>
+        <span>Voltar ao Blog</span>
+      </a>
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2 max-w-2xl">
+          <h1 class="font-serif font-light text-4xl sm:text-5xl leading-[1.06] tracking-[-0.02em] text-ink dark:text-ivory">
+            Arquivo Completo
+          </h1>
+          <p class="font-sans text-base text-ink-muted dark:text-ivory-muted leading-relaxed">
+            Índice integral de estudos de caso, artigos técnicos e notas ordenados cronologicamente.
+          </p>
+        </div>
+
+        <span class="font-mono text-xs tabular-nums text-brass-ink dark:text-brass">
+          {allPosts.length} {allPosts.length === 1 ? "publicação" : "publicações"}
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full Searchable Archive -->
+  <ListPosts posts={allPosts} all={true} />
+
+  <!-- Taxonomy Index Strip -->
+  <section class="border-t border-ink/12 dark:border-ivory/12 bg-paper-surface/40 dark:bg-obsidian-surface/50">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 py-12 grid grid-cols-1 md:grid-cols-2 gap-10">
+      <div class="space-y-4">
+        <h2 class="font-serif text-2xl font-light text-ink dark:text-ivory">
+          Temas &amp; Categorias
+        </h2>
+        <Tags variant="compact" />
       </div>
 
-      <div class="lg:col-start-3">
-        <div
-          class="bg-white dark:bg-transparent w-full mt-0 rounded-2xl dark:border-0 border border-neutral-100 top-14 px-6 pt-8 pb-12"
-        >
-          <div class="flex flex-col gap-4 pl-0">
-            <Heading textGradient="Categorias" />
-            <Tags variant="compact" />
-          </div>
-        </div>
-
-        <div
-          class="bg-white dark:bg-transparent w-full mt-8 rounded-2xl dark:border-0 border border-neutral-100 top-14 px-6 pt-8 pb-12"
-        >
-          <div class="flex flex-col gap-4 pl-0">
-            <Heading textGradient="Tecnologias" level={2} />
-            <Languages level={2} />
-          </div>
-        </div>
-        <div class="my-8 flex justify-end">
+      <div class="space-y-4">
+        <h2 class="font-serif text-2xl font-light text-ink dark:text-ivory">
+          Tecnologias
+        </h2>
+        <Languages variant="compact" size="xs" />
+        <div class="pt-4">
           <Share currentUrl={currentUrl} tweetText={tweetText} />
         </div>
       </div>
     </div>
-</div>
-
+  </section>
 </Layout>
